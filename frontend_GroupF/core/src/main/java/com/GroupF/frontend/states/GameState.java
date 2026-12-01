@@ -4,7 +4,7 @@ import com.GroupF.frontend.Assets;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
-/** State Pattern: one screen of the game. */
+// State Pattern
 public abstract class GameState {
     protected final GameStateManager states;
     protected final Assets assets;
@@ -19,7 +19,7 @@ public abstract class GameState {
 
     public abstract void render();
 
-    /** True if the state underneath should be drawn first, as with the pause menu. */
+    // true = draw the state below first (pause menu)
     public boolean isOverlay() {
         return false;
     }

@@ -5,7 +5,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-/** Observer Pattern subject for material counts. Alia's Inventory should write its counts here. */
+// Observer Pattern, Inventory should update the counts here (Alia)
 public class MaterialsCounter {
     private final Map<MaterialType, Integer> counts = new EnumMap<>(MaterialType.class);
     private final List<MaterialsListener> listeners = new ArrayList<>();

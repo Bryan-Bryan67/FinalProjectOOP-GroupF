@@ -8,7 +8,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-/** Runs the rounds: spawn, wait until cleared, rest, repeat, then open extraction after the King. */
+// handles the waves, the break between them and extraction
 public class WaveManager {
     public enum Phase { FIGHTING, INTERMISSION, EXTRACTION, EXTRACTED }
 
@@ -48,12 +48,11 @@ public class WaveManager {
         listeners.add(listener);
     }
 
-    /** Starts wave 1 at once, as the GDD asks. Register listeners first. */
+    // wave 1 starts right away, add listeners before this
     public void start() {
         startWave(1);
     }
 
-    /** Call once per frame, after enemies have been updated and damage resolved. */
     public void update(float delta, Rectangle player) {
         player.getCenter(playerCenter);
         enemies.addAll(arriving);
@@ -85,7 +84,7 @@ public class WaveManager {
     }
 
     private void updateExtraction(float delta) {
-        // Leaving the zone resets the countdown.
+        // resets if the player leaves the zone
         extractionTimer = extractionZone.contains(playerCenter) ? extractionTimer + delta : 0f;
         if (extractionTimer >= EXTRACTION_SECONDS) {
             phase = Phase.EXTRACTED;
@@ -112,10 +111,8 @@ public class WaveManager {
         }
     }
 
-    /**
-     * For Guards and King. The summoned enemy must also die before the wave clears. Ignored while the
-     * field is full. Safe to call from inside an enemy's update.
-     */
+    // used by Guards and King, summoned enemies count for clearing the wave
+    // enemies can call this while updating, they get added next frame
     public void summon(EnemyType type, float x, float y) {
         if (phase != Phase.FIGHTING || enemies.size() + arriving.size() >= MAX_ALIVE) return;
         arriving.add(enemyFactory.create(type, x, y, wave.getDifficulty()));

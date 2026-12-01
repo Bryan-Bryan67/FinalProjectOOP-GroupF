@@ -1,6 +1,6 @@
 package com.GroupF.frontend.waves;
 
-/** Factory Pattern: the only place concrete enemy classes are created. Centre coordinates. */
+// Factory Pattern, x and y are the center of the enemy
 public interface EnemyFactory {
     WaveEnemy create(EnemyType type, float centerX, float centerY, Difficulty difficulty);
 }

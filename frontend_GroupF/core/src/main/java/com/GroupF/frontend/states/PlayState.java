@@ -30,7 +30,7 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 
 import java.util.Random;
 
-/** The running game: map, player, enemies, waves and HUD. */
+// main gameplay
 public class PlayState extends GameState implements World, WaveListener {
     private static final int WAVE_BONUS = 250;
 
@@ -50,7 +50,7 @@ public class PlayState extends GameState implements World, WaveListener {
         super(states, assets);
         Random random = new Random();
         map = new GameMap("maps/margonda.tmx", assets.batch);
-        // Swap these two demo classes for Bryan's factory and Rifano's player.
+        // TODO replace the demo classes with the real player and enemies
         waves = new WaveManager(new WaveFactory(random), new DemoEnemyFactory(), map.getZombieSpawns(),
             map.getExtractionZone(), random);
         player = new DemoPlayer(map.getPlayerSpawn(), waves::getEnemies, points, materials, random);
@@ -89,7 +89,7 @@ public class PlayState extends GameState implements World, WaveListener {
         return player.getHitbox().overlaps(map.getCraftingBench());
     }
 
-    /** Hook for Alia: push the crafting menu as an overlay state here. */
+    // TODO open crafting menu here (Alia)
     private void openCrafting() {
         hud.showBanner("Crafting menu not added yet");
     }
@@ -98,7 +98,7 @@ public class PlayState extends GameState implements World, WaveListener {
         player.getHitbox().getCenter(center);
         float halfW = camera.viewportWidth / 2f;
         float halfH = camera.viewportHeight / 2f;
-        // On very wide windows the map can be smaller than the view; centre it instead of clamping.
+        // center the map if the window is wider than it
         camera.position.x = map.getWidth() <= halfW * 2f ? map.getWidth() / 2f
             : MathUtils.clamp(center.x, halfW, map.getWidth() - halfW);
         camera.position.y = map.getHeight() <= halfH * 2f ? map.getHeight() / 2f

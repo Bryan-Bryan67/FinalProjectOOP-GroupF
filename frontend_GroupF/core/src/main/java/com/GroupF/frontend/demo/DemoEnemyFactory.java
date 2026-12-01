@@ -6,7 +6,7 @@ import com.GroupF.frontend.waves.EnemyType;
 import com.GroupF.frontend.waves.WaveEnemy;
 import com.badlogic.gdx.graphics.Color;
 
-/** TEMPORARY: replace with a factory that builds Bryan's Slasher, Bastion, Mutated, Guards and King. */
+// temporary, replace with the real enemies
 public class DemoEnemyFactory implements EnemyFactory {
     @Override
     public WaveEnemy create(EnemyType type, float x, float y, Difficulty d) {

@@ -11,7 +11,7 @@ import com.badlogic.gdx.utils.Align;
 import java.util.EnumMap;
 import java.util.Map;
 
-/** Points and Materials counters plus wave information. The top-left is left free for Alia's bars. */
+// Points and Materials counters, top left is free for the bars (Alia)
 public class GameHud implements PointsListener, MaterialsListener, WaveListener {
     private static final float MARGIN = 14f;
     private static final float ROW = 20f;
@@ -42,7 +42,7 @@ public class GameHud implements PointsListener, MaterialsListener, WaveListener 
         bannerTimer = Math.max(0f, bannerTimer - delta);
     }
 
-    /** Expects the batch and shape projections to be set to the UI camera. */
+    // set the projection to the ui camera before this
     public void render(float width, float height, WaveManager waves, String prompt) {
         float right = width - MARGIN;
         float panelLeft = right - 125f;

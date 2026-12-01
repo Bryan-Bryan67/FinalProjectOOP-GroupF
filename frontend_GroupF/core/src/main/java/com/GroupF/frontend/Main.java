@@ -6,7 +6,6 @@ import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.ScreenUtils;
 
-/** Entry point. All behaviour lives in the current {@link com.GroupF.frontend.states.GameState}. */
 public class Main extends ApplicationAdapter {
     private Assets assets;
     private GameStateManager states;
@@ -20,7 +19,7 @@ public class Main extends ApplicationAdapter {
 
     @Override
     public void render() {
-        // Clamp so a lag spike or window drag cannot teleport entities through walls.
+        // limit delta so lag does not break movement
         states.update(Math.min(Gdx.graphics.getDeltaTime(), 1 / 20f));
         ScreenUtils.clear(0.06f, 0.06f, 0.08f, 1f);
         states.render();
@@ -28,7 +27,7 @@ public class Main extends ApplicationAdapter {
 
     @Override
     public void resize(int width, int height) {
-        // Minimising on Windows reports 0x0, which would break the viewports.
+        // size is 0 when minimized
         if (width > 0 && height > 0) states.resize(width, height);
     }
 

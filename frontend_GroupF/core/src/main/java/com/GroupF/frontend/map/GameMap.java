@@ -15,12 +15,10 @@ import com.badlogic.gdx.utils.Disposable;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Margonda map loaded from a Tiled file. Any tile with the property solid=true blocks movement, and
- * gameplay positions come from the "objects" layer, so the map can be edited in Tiled without code.
- */
+// Margonda map, loaded from a Tiled file
+// tiles with solid=true block movement, positions come from the "objects" layer
 public class GameMap implements Disposable {
-    /** The art is 16px; everything in the world is drawn at twice that. */
+    // tiles are 16px, drawn 2x bigger
     public static final float SCALE = 2f;
 
     public static final class Label {
@@ -101,7 +99,7 @@ public class GameMap implements Disposable {
         renderer.render();
     }
 
-    /** Moves a hitbox, sliding along walls. Both the player and the enemies should move through this. */
+    // moves a hitbox and slides it along walls
     public void move(Rectangle hitbox, float dx, float dy) {
         int steps = Math.max(1, (int) Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / (tileSize / 4f)));
         for (int i = 0; i < steps; i++) {
@@ -123,7 +121,7 @@ public class GameMap implements Disposable {
         return false;
     }
 
-    /** For bullets: true if the point is inside a wall or outside the map. */
+    // can be used to stop bullets
     public boolean isSolidAt(float worldX, float worldY) {
         return isSolidTile(tileAt(worldX), tileAt(worldY));
     }
@@ -136,7 +134,7 @@ public class GameMap implements Disposable {
         return (int) Math.floor(world / tileSize);
     }
 
-    /** Direction an enemy should walk to reach the player around buildings. */
+    // direction a zombie should walk to reach the player
     public Vector2 directionToPlayer(Rectangle hitbox, Vector2 out) {
         return flowField.direction(hitbox, out);
     }

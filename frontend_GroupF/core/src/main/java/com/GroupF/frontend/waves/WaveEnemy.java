@@ -4,7 +4,7 @@ import com.GroupF.frontend.world.World;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Rectangle;
 
-/** What the wave system needs from an enemy. Bryan's Enemy base class can implement this. */
+// Enemy needs to implement this (Bryan)
 public interface WaveEnemy {
     boolean isAlive();
 

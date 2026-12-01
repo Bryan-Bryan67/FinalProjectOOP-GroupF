@@ -2,7 +2,7 @@ package com.GroupF.frontend.waves;
 
 import java.util.List;
 
-/** One round: which enemies arrive, how quickly, and how strong they are. */
+// data for one wave
 public final class Wave {
     private final int number;
     private final String title;

@@ -5,7 +5,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
-/** What the play state needs from the player. Rifano's Player can implement this. */
+// Player needs to implement this (Rifano)
 public interface PlayerActor {
     Rectangle getHitbox();
 
@@ -13,7 +13,7 @@ public interface PlayerActor {
 
     void takeDamage(float amount);
 
-    /** aim is the mouse position in world coordinates. */
+    // aim = mouse position in the world
     void update(float delta, GameMap map, Vector2 aim);
 
     void render(ShapeRenderer shapes);

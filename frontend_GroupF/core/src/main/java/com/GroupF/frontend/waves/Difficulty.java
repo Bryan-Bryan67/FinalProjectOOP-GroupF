@@ -1,6 +1,6 @@
 package com.GroupF.frontend.waves;
 
-/** Multipliers an enemy applies to its own base stats, so balance per wave lives in one place. */
+// stat multipliers for each wave
 public final class Difficulty {
     public final float health;
     public final float damage;

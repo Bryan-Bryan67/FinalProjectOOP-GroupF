@@ -3,7 +3,7 @@ package com.GroupF.frontend.hud;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Observer Pattern subject for the score. Player.addScore should call add. */
+// Observer Pattern, Player.addScore should call add (Rifano)
 public class PointsCounter {
     private final List<PointsListener> listeners = new ArrayList<>();
     private int points;

@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-/** Factory Pattern: builds each round, including the Guards and King boss rounds. */
+// Factory Pattern, creates each wave including the boss waves
 public class WaveFactory {
     public static final int MINI_BOSS_WAVE = 5;
     public static final int FINAL_WAVE = 10;

@@ -13,7 +13,7 @@ import com.badlogic.gdx.utils.Align;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Shared navigation for every menu: W/S or arrows with Enter/Space, or the mouse. */
+// base for all menus: W/S or arrows + Enter/Space, or mouse
 public abstract class MenuState extends GameState {
     private static final float BUTTON_WIDTH = 240f;
     private static final float BUTTON_HEIGHT = 38f;

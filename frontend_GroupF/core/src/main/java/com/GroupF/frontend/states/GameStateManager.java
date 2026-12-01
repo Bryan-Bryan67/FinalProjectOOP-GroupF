@@ -5,12 +5,12 @@ import com.badlogic.gdx.Gdx;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Stack of states; only the top one updates. Changes wait until the current update has finished. */
+// stack of states, only the top one updates
+// changes are done after update so a state is not disposed while running
 public class GameStateManager {
     private final List<GameState> stack = new ArrayList<>();
     private final List<Runnable> pending = new ArrayList<>();
 
-    /** Replaces everything on the stack. */
     public void set(GameState state) {
         pending.add(() -> {
             dispose();

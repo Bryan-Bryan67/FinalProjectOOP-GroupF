@@ -1,6 +1,6 @@
 package com.GroupF.frontend.waves;
 
-/** Observer Pattern: hooks for points, HUD banners, music and so on. */
+// Observer Pattern
 public interface WaveListener {
     void onWaveStarted(Wave wave);
 

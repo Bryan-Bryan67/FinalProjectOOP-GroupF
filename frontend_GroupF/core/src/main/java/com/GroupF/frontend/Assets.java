@@ -6,7 +6,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.Disposable;
 
-/** Rendering resources shared by every state, created once. */
+// shared by all the states
 public class Assets implements Disposable {
     public final SpriteBatch batch = new SpriteBatch();
     public final ShapeRenderer shapes = new ShapeRenderer();

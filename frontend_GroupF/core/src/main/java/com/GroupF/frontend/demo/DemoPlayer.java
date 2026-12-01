@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.function.Supplier;
 
-/** TEMPORARY stand-in for Rifano's player, weapons and drops so waves can be played and tested. */
+// temporary player for testing the waves
 public class DemoPlayer implements PlayerActor {
     private static final float MAX_HEALTH = 100f;
     private static final float REACH = 60f;

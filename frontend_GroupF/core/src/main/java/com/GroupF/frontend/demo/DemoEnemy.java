@@ -9,7 +9,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
-/** TEMPORARY stand-in for Bryan's enemies: chase, hit, and for bosses summon. No ranged attacks or armour. */
+// temporary enemy for testing, no ranged attack or armor
 public class DemoEnemy implements WaveEnemy {
     private final Rectangle hitbox = new Rectangle(0, 0, 24, 24);
     private final Vector2 center = new Vector2();
@@ -56,7 +56,7 @@ public class DemoEnemy implements WaveEnemy {
         }
     }
 
-    /** Returns true if this hit killed the enemy. */
+    // true if it died
     boolean hit(float amount) {
         health -= amount;
         return health <= 0f;
