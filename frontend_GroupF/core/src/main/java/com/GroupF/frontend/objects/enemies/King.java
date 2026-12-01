@@ -1,4 +1,4 @@
 package com.GroupF.frontend.objects.enemies;
 
-public class King {
+public class King extends Enemy{
 }

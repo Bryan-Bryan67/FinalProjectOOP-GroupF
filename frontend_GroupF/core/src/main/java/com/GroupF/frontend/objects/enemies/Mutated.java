@@ -1,4 +1,4 @@
 package com.GroupF.frontend.objects.enemies;
 
-public class Mutated {
+public class Mutated extends Enemy{
 }
