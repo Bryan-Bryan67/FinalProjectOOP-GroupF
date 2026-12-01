@@ -19,7 +19,7 @@ public abstract class GameState {
 
     public abstract void render();
 
-    // true = draw the state below first (pause menu)
+    // true = draw the state below first, like for pause
     public boolean isOverlay() {
         return false;
     }

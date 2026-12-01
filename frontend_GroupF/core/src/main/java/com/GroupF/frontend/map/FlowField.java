@@ -5,8 +5,8 @@ import com.badlogic.gdx.math.Vector2;
 
 import java.util.Arrays;
 
-// BFS from the player tile, zombies use this to walk around buildings
-// only recalculated when the player moves to another tile
+// BFS from the player tile, so zombies can walk around buildings
+// only redone when the player moves to another tile
 class FlowField {
     private static final int[][] NEIGHBOURS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
     private static final int UNREACHABLE = Integer.MAX_VALUE;
@@ -61,7 +61,7 @@ class FlowField {
         float cy = out.y;
         int x = map.tileAt(cx);
         int y = map.tileAt(cy);
-        // go straight to the player when close
+        // close enough, js walk straight to the player
         float goalX = target.x;
         float goalY = target.y;
         if (Math.abs(x - targetX) + Math.abs(y - targetY) > 1) {

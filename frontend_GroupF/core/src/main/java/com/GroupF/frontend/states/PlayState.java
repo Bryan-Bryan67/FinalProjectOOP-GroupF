@@ -13,24 +13,28 @@ import com.GroupF.frontend.waves.WaveEnemy;
 import com.GroupF.frontend.waves.WaveFactory;
 import com.GroupF.frontend.waves.WaveListener;
 import com.GroupF.frontend.waves.WaveManager;
+import com.GroupF.frontend.world.Drawable;
+import com.GroupF.frontend.world.GameClock;
+import com.GroupF.frontend.world.Lighting;
 import com.GroupF.frontend.world.PlayerActor;
 import com.GroupF.frontend.world.World;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Random;
 
-// main gameplay
+// the actual game
 public class PlayState extends GameState implements World, WaveListener {
     private static final int WAVE_BONUS = 250;
 
@@ -38,6 +42,11 @@ public class PlayState extends GameState implements World, WaveListener {
     private final Viewport view = new ExtendViewport(640, 480, camera);
     private final Vector2 aim = new Vector2();
     private final Vector2 center = new Vector2();
+    private final Rectangle visible = new Rectangle();
+    private final List<Drawable> drawables = new ArrayList<>();
+    private final Vector2 toExit = new Vector2();
+    private final Lighting lighting;
+    private final GameClock clock = new GameClock();
 
     private final GameMap map;
     private final WaveManager waves;
@@ -49,12 +58,14 @@ public class PlayState extends GameState implements World, WaveListener {
     public PlayState(GameStateManager states, Assets assets) {
         super(states, assets);
         Random random = new Random();
-        map = new GameMap("maps/margonda.tmx", assets.batch);
-        // TODO replace the demo classes with the real player and enemies
-        waves = new WaveManager(new WaveFactory(random), new DemoEnemyFactory(), map.getZombieSpawns(),
+        map = new GameMap("maps/margonda.tmx", assets);
+        // TODO swap the demo classes with the real player and enemies
+        waves = new WaveManager(new WaveFactory(random), new DemoEnemyFactory(assets), map.getZombieSpawns(),
             map.getExtractionZone(), random);
-        player = new DemoPlayer(map.getPlayerSpawn(), waves::getEnemies, points, materials, random);
+        player = new DemoPlayer(assets, map.getPlayerSpawn(), waves::getEnemies, points, materials, random);
         hud = new GameHud(assets);
+        lighting = new Lighting(assets);
+        updateLight(0f);
 
         points.addListener(hud);
         materials.addListener(hud);
@@ -76,6 +87,9 @@ public class PlayState extends GameState implements World, WaveListener {
             if (enemy.isAlive()) enemy.update(delta, this);
         }
         hud.update(delta);
+        clock.update(delta);
+        updateLight(delta);
+        map.updateProps(delta, player.getHitbox());
         if (!player.isAlive()) {
             states.push(new GameOverState(states, assets, points.getPoints(), waves.getWave().getNumber()));
             return;
@@ -89,16 +103,16 @@ public class PlayState extends GameState implements World, WaveListener {
         return player.getHitbox().overlaps(map.getCraftingBench());
     }
 
-    // TODO open crafting menu here (Alia)
+    // TODO crafting menu goes here (Alia)
     private void openCrafting() {
-        hud.showBanner("Crafting menu not added yet");
+        hud.showBanner("Crafting not done yet");
     }
 
     private void followPlayer() {
         player.getHitbox().getCenter(center);
         float halfW = camera.viewportWidth / 2f;
         float halfH = camera.viewportHeight / 2f;
-        // center the map if the window is wider than it
+        // js center the map if the window is wider than it
         camera.position.x = map.getWidth() <= halfW * 2f ? map.getWidth() / 2f
             : MathUtils.clamp(center.x, halfW, map.getWidth() - halfW);
         camera.position.y = map.getHeight() <= halfH * 2f ? map.getHeight() / 2f
@@ -106,35 +120,55 @@ public class PlayState extends GameState implements World, WaveListener {
         camera.update();
     }
 
+    private void updateLight(float delta) {
+        lighting.update(delta, clock, map.isIndoors(player.getHitbox()));
+    }
+
+    // null if the arrow isnt needed
+    private Vector2 directionToExit(Rectangle exit) {
+        if (exit == null || exit.contains(center)) return null;
+        return exit.getCenter(toExit).sub(center).nor();
+    }
+
+    private void drawExit(Rectangle exit) {
+        float pulse = 0.55f + 0.45f * MathUtils.sin(lighting.getTime() * 4f);
+        TextureRegion mark = assets.world.findRegion("exit_mark");
+        assets.batch.setColor(1f, 1f, 1f, pulse);
+        for (float x = exit.x; x < exit.x + exit.width; x += 32f) {
+            for (float y = exit.y; y < exit.y + exit.height; y += 32f) assets.batch.draw(mark, x, y, 32f, 32f);
+        }
+        assets.batch.setColor(Color.WHITE);
+    }
+
     @Override
     public void render() {
+        player.getHitbox().getCenter(center);
+        boolean exitOpen = waves.getPhase() == WaveManager.Phase.EXTRACTION || waves.getPhase() == WaveManager.Phase.EXTRACTED;
+        Rectangle exit = exitOpen ? map.getExtractionZone() : null;
+        // lights go first bc the buffer changes the viewport
+        lighting.drawLights(camera, map.getLights(), center, aim, exit);
         view.apply();
-        map.render(camera);
+        map.renderGround(camera);
+
+        visible.set(camera.position.x - camera.viewportWidth / 2f, camera.position.y - camera.viewportHeight / 2f,
+            camera.viewportWidth, camera.viewportHeight);
+        drawables.clear();
+        map.addVisibleProps(visible, drawables);
+        drawables.addAll(waves.getEnemies());
+        drawables.add(player);
+        // things higher up the map are drawn first
+        drawables.sort(Comparator.comparingDouble(Drawable::getDepth).reversed());
 
         assets.batch.setProjectionMatrix(camera.combined);
         assets.batch.begin();
-        assets.font.getData().setScale(0.9f);
-        assets.font.setColor(1f, 1f, 1f, 0.75f);
-        for (GameMap.Label label : map.getLabels()) {
-            assets.font.draw(assets.batch, label.text, label.x, label.y, 0f, Align.center, false);
-        }
+        if (exit != null) drawExit(exit);
+        map.drawShadows(assets.batch, visible);
+        for (Drawable drawable : drawables) drawable.draw(assets.batch);
         assets.batch.end();
-
-        Gdx.gl.glEnable(GL20.GL_BLEND);
-        assets.shapes.setProjectionMatrix(camera.combined);
-        assets.shapes.begin(ShapeRenderer.ShapeType.Filled);
-        if (waves.getPhase() == WaveManager.Phase.EXTRACTION) {
-            Rectangle zone = map.getExtractionZone();
-            assets.shapes.setColor(new Color(0.2f, 0.9f, 0.4f, 0.35f));
-            assets.shapes.rect(zone.x, zone.y, zone.width, zone.height);
-        }
-        for (WaveEnemy enemy : waves.getEnemies()) enemy.render(assets.shapes);
-        player.render(assets.shapes);
-        assets.shapes.end();
+        lighting.apply(camera);
 
         applyUi();
-        Gdx.gl.glEnable(GL20.GL_BLEND);
-        hud.render(ui.getWorldWidth(), ui.getWorldHeight(), waves, atBench() ? "F: Craft" : "");
+        hud.render(ui.getWorldWidth(), ui.getWorldHeight(), waves, clock, directionToExit(exit), atBench() ? "F Craft" : "");
     }
 
     @Override public void onWaveStarted(Wave wave) { }
@@ -150,11 +184,13 @@ public class PlayState extends GameState implements World, WaveListener {
     public void resize(int width, int height) {
         super.resize(width, height);
         view.update(width, height);
+        lighting.resize(view.getWorldWidth(), view.getWorldHeight());
         followPlayer();
     }
 
     @Override
     public void dispose() {
         map.dispose();
+        lighting.dispose();
     }
 }

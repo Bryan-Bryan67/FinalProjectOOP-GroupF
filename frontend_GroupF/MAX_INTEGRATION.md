@@ -33,5 +33,9 @@ Everything is connected in `PlayState`.
 - open the crafting menu in `PlayState.openCrafting()`
 - top left of the screen is free for the bars
 
-Map can be edited in Tiled. `solid=true` on a tile makes it a wall. Object types: `player_spawn`, `zombie_spawn`,
-`crafting_bench`, `extraction`, `label`.
+Map can be edited in Tiled. Object types: `player_spawn`, `zombie_spawn`, `crafting_bench`, `extraction`, `light`,
+`prop` (name = sprite in `sprites/world.atlas`, rectangle = the part that blocks, `solid=false` to walk through).
+
+Buildings in the map have `sign`, `sign_color`, `sign_style` (tin, light, cloth, wood), `note`, `note_style` (strip, paper, hang, box, paint) and `note_x`.
+Notes are capital letters only. `enterable=true` means the player can go in.
+Time speed and starting hour are at the top of `GameClock`.

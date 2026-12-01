@@ -1,6 +1,6 @@
 package com.GroupF.frontend.waves;
 
-// stat multipliers for each wave
+// how much stronger enemies get each wave
 public final class Difficulty {
     public final float health;
     public final float damage;

@@ -1,0 +1,56 @@
+ui.png
+size: 512, 256
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+logo
+  bounds: 0, 0, 272, 78
+paper
+  bounds: 274, 0, 40, 40
+  split: 12, 12, 6, 6
+walker1
+  bounds: 316, 0, 22, 40
+walker2
+  bounds: 340, 0, 22, 40
+banner
+  bounds: 0, 80, 240, 34
+dim
+  bounds: 242, 80, 4, 32
+panel
+  bounds: 248, 80, 24, 24
+  split: 6, 6, 6, 6
+button
+  bounds: 274, 80, 24, 24
+  split: 6, 6, 6, 6
+button_on
+  bounds: 300, 80, 24, 24
+  split: 6, 6, 6, 6
+key
+  bounds: 326, 80, 18, 18
+post
+  bounds: 346, 80, 6, 16
+icon_metal
+  bounds: 354, 80, 16, 16
+icon_cloth
+  bounds: 372, 80, 16, 16
+icon_gunpowder
+  bounds: 390, 80, 16, 16
+icon_wood
+  bounds: 408, 80, 16, 16
+icon_skull
+  bounds: 426, 80, 16, 16
+icon_star
+  bounds: 444, 80, 16, 16
+icon_clock
+  bounds: 462, 80, 16, 16
+icon_arrow
+  bounds: 480, 80, 16, 16
+icon_go
+  bounds: 0, 116, 16, 16
+bar
+  bounds: 18, 116, 12, 12
+  split: 4, 4, 4, 4
+bar_fill
+  bounds: 32, 116, 4, 6
+white
+  bounds: 38, 116, 4, 4

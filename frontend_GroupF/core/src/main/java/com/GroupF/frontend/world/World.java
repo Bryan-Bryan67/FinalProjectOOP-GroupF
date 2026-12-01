@@ -3,7 +3,7 @@ package com.GroupF.frontend.world;
 import com.GroupF.frontend.map.GameMap;
 import com.GroupF.frontend.waves.EnemyType;
 
-// things enemies can access
+// stuff enemies can access
 public interface World {
     PlayerActor getPlayer();
 
