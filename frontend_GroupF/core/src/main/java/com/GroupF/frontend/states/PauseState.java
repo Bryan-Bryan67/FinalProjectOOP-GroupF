@@ -6,7 +6,7 @@ import com.badlogic.gdx.graphics.Color;
 
 public class PauseState extends MenuState {
     public PauseState(GameStateManager states, Assets assets) {
-        super(states, assets, "PAUSED", "", Color.WHITE);
+        super(states, assets, "Paused", "", new Color(0.3f, 0.36f, 0.4f, 1f));
         addOption("Resume", states::pop);
         addOption("Restart", () -> states.set(new PlayState(states, assets)));
         addOption("Main menu", () -> states.set(new MainMenuState(states, assets)));

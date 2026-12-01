@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-// Factory Pattern, creates each wave including the boss waves
+// Factory Pattern, makes each wave, boss waves too
 public class WaveFactory {
     public static final int MINI_BOSS_WAVE = 5;
     public static final int FINAL_WAVE = 10;
@@ -19,10 +19,10 @@ public class WaveFactory {
     public Wave create(int number) {
         Difficulty difficulty = Difficulty.forWave(number);
         if (number == MINI_BOSS_WAVE) {
-            return new Wave(number, "MINI BOSS: GUARDS", List.of(EnemyType.GUARDS), 1f, difficulty);
+            return new Wave(number, "Wave 5: Guards", List.of(EnemyType.GUARDS), 1f, difficulty);
         }
         if (number == FINAL_WAVE) {
-            return new Wave(number, "FINAL WAVE: KING", List.of(EnemyType.KING), 1f, difficulty);
+            return new Wave(number, "Last wave: King", List.of(EnemyType.KING), 1f, difficulty);
         }
         int total = 5 + 3 * number;
         int bastions = number < 2 ? 0 : Math.round(total * Math.min(0.3f, 0.06f * number));
@@ -34,6 +34,6 @@ public class WaveFactory {
             else enemies.add(EnemyType.SLASHER);
         }
         Collections.shuffle(enemies, random);
-        return new Wave(number, "WAVE " + number, enemies, Math.max(0.35f, 1.2f - 0.09f * (number - 1)), difficulty);
+        return new Wave(number, "Wave " + number, enemies, Math.max(0.35f, 1.2f - 0.09f * (number - 1)), difficulty);
     }
 }

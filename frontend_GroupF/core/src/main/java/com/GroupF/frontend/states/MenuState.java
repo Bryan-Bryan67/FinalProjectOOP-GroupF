@@ -4,8 +4,9 @@ import com.GroupF.frontend.Assets;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.GL20;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.graphics.g2d.NinePatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Align;
@@ -13,10 +14,13 @@ import com.badlogic.gdx.utils.Align;
 import java.util.ArrayList;
 import java.util.List;
 
-// base for all menus: W/S or arrows + Enter/Space, or mouse
+// base for all menus, W/S or arrows + Enter/Space, mouse works too
 public abstract class MenuState extends GameState {
     private static final float BUTTON_WIDTH = 240f;
-    private static final float BUTTON_HEIGHT = 38f;
+    private static final float BUTTON_HEIGHT = 46f;
+    private static final float GAP = 10f;
+    private static final Color INK = new Color(0.26f, 0.2f, 0.17f, 1f);
+    private static final Color DIM = new Color(0.68f, 0.74f, 0.69f, 1f);
 
     private static final class Option {
         final String label;
@@ -34,6 +38,7 @@ public abstract class MenuState extends GameState {
     private final List<Option> options = new ArrayList<>();
     private final Vector2 mouse = new Vector2();
     private int selected;
+    private float time;
 
     protected MenuState(GameStateManager states, Assets assets, String title, String subtitle, Color titleColor) {
         super(states, assets);
@@ -46,8 +51,13 @@ public abstract class MenuState extends GameState {
         options.add(new Option(label, action));
     }
 
+    protected float getTime() {
+        return time;
+    }
+
     @Override
     public void update(float delta) {
+        time += delta;
         if (pressed(Input.Keys.W, Input.Keys.UP)) selected = Math.floorMod(selected - 1, options.size());
         if (pressed(Input.Keys.S, Input.Keys.DOWN)) selected = Math.floorMod(selected + 1, options.size());
 
@@ -73,42 +83,47 @@ public abstract class MenuState extends GameState {
 
     private Rectangle button(int i) {
         float x = (ui.getWorldWidth() - BUTTON_WIDTH) / 2f;
-        return new Rectangle(x, ui.getWorldHeight() * 0.48f - i * (BUTTON_HEIGHT + 12f), BUTTON_WIDTH, BUTTON_HEIGHT);
+        return new Rectangle(x, ui.getWorldHeight() * 0.43f - i * (BUTTON_HEIGHT + GAP), BUTTON_WIDTH, BUTTON_HEIGHT);
     }
 
     @Override
     public void render() {
         applyUi();
-        float center = ui.getWorldWidth() / 2f;
+        float width = ui.getWorldWidth();
         float height = ui.getWorldHeight();
-
-        Gdx.gl.glEnable(GL20.GL_BLEND);
-        assets.shapes.begin(ShapeRenderer.ShapeType.Filled);
-        if (isOverlay()) {
-            assets.shapes.setColor(0f, 0f, 0f, 0.65f);
-            assets.shapes.rect(0f, 0f, ui.getWorldWidth(), height);
-        }
-        for (int i = 0; i < options.size(); i++) {
-            Rectangle b = button(i);
-            assets.shapes.setColor(i == selected ? new Color(0.62f, 0.14f, 0.12f, 1f) : new Color(0.18f, 0.18f, 0.22f, 1f));
-            assets.shapes.rect(b.x, b.y, b.width, b.height);
-        }
-        assets.shapes.end();
-
         assets.batch.begin();
-        draw(title, center, height * 0.82f, 2.8f, titleColor);
-        draw(subtitle, center, height * 0.67f, 1.1f, Color.LIGHT_GRAY);
+        drawBackground(width, height);
+        drawTitle(width, height);
+
+        TextureRegion arrow = assets.ui.findRegion("icon_go");
         for (int i = 0; i < options.size(); i++) {
             Rectangle b = button(i);
-            draw(options.get(i).label, center, b.y + 26f, 1.2f, Color.WHITE);
+            boolean on = i == selected;
+            NinePatch patch = on ? assets.buttonOn : assets.button;
+            patch.draw(assets.batch, b.x, b.y, b.width, b.height);
+            assets.text(options.get(i).label, width / 2f, b.y + 30f, 2f, on ? Color.WHITE : DIM, Align.center);
+            if (on) {
+                // makes the arrow move a bit
+                float nudge = 3f * MathUtils.sin(time * 6f);
+                assets.batch.draw(arrow, b.x + 14f + nudge, b.y + 7f, 32f, 32f);
+            }
         }
-        draw("W/S or arrows: move    Enter: select", center, 28f, 0.9f, Color.GRAY);
+        assets.text("W/S or arrows, Enter to select", width / 2f, 24f, 1f, Color.WHITE, Align.center);
+        assets.batch.setColor(Color.WHITE);
         assets.batch.end();
     }
 
-    private void draw(String text, float x, float y, float scale, Color color) {
-        assets.font.getData().setScale(scale);
-        assets.font.setColor(color);
-        assets.font.draw(assets.batch, text, x, y, 0f, Align.center, false);
+    protected void drawBackground(float width, float height) {
+        float fade = Math.min(1f, time * 4f);
+        assets.batch.setColor(1f, 1f, 1f, fade);
+        assets.batch.draw(assets.ui.findRegion("dim"), 0f, 0f, width, height);
+        assets.batch.setColor(Color.WHITE);
+        float bottom = button(options.size() - 1).y - 22f;
+        assets.paper.draw(assets.batch, width / 2f - 200f, bottom, 400f, height * 0.86f - bottom);
+    }
+
+    protected void drawTitle(float width, float height) {
+        assets.text(assets.flatFont, title, width / 2f, height * 0.79f, 5f, titleColor, Align.center);
+        assets.text(assets.flatFont, subtitle, width / 2f, height * 0.65f, 2f, INK, Align.center);
     }
 }

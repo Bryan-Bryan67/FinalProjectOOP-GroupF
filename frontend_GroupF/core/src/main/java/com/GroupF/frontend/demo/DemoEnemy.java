@@ -1,37 +1,44 @@
 package com.GroupF.frontend.demo;
 
+import com.GroupF.frontend.Assets;
 import com.GroupF.frontend.waves.Difficulty;
 import com.GroupF.frontend.waves.EnemyType;
 import com.GroupF.frontend.waves.WaveEnemy;
 import com.GroupF.frontend.world.World;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
-// temporary enemy for testing, no ranged attack or armor
+// temp enemy for testing, no ranged attack or armor
 public class DemoEnemy implements WaveEnemy {
     private final Rectangle hitbox = new Rectangle(0, 0, 24, 24);
     private final Vector2 center = new Vector2();
-    private final Vector2 direction = new Vector2();
+    private final Vector2 direction = new Vector2(0, -1);
+    private final TextureRegion sprite;
+    private final TextureRegion shadow;
     private final float speed;
     private final float damage;
-    private final float radius;
+    private final float size;
     private final Color color;
     private final EnemyType[] summons;
     private float health;
     private float attackTimer;
+    private float hurtTimer;
     private float summonTimer = 4f;
     private int nextSummon;
 
-    DemoEnemy(float x, float y, float health, float damage, float speed, float radius, Color color,
+    DemoEnemy(Assets assets, float x, float y, float health, float damage, float speed, float size, Color color,
               Difficulty difficulty, EnemyType... summons) {
         hitbox.setCenter(x, y);
         hitbox.getCenter(center);
+        sprite = assets.world.findRegion("zombie");
+        shadow = assets.world.findRegion("shadow");
         this.health = health * difficulty.health;
         this.damage = damage * difficulty.damage;
         this.speed = speed * difficulty.speed;
-        this.radius = radius;
+        this.size = size;
         this.color = color;
         this.summons = summons;
     }
@@ -39,6 +46,7 @@ public class DemoEnemy implements WaveEnemy {
     @Override
     public void update(float delta, World world) {
         attackTimer -= delta;
+        hurtTimer -= delta;
         if (hitbox.overlaps(world.getPlayer().getHitbox())) {
             if (attackTimer <= 0f) {
                 attackTimer = 0.8f;
@@ -59,13 +67,17 @@ public class DemoEnemy implements WaveEnemy {
     // true if it died
     boolean hit(float amount) {
         health -= amount;
+        hurtTimer = 0.12f;
         return health <= 0f;
     }
 
     @Override
-    public void render(ShapeRenderer shapes) {
-        shapes.setColor(color);
-        shapes.circle(center.x, center.y, radius);
+    public void draw(SpriteBatch batch) {
+        batch.draw(shadow, center.x - size * 0.5f, center.y - size * 0.5f, size, size * 0.5f);
+        batch.setColor(hurtTimer > 0f ? Color.RED : color);
+        batch.draw(sprite, center.x - size / 2f, center.y - size / 2f, size / 2f, size / 2f, size, size, 1f, 1f,
+            direction.angleDeg() - 90f);
+        batch.setColor(Color.WHITE);
     }
 
     @Override public Rectangle getHitbox() { return hitbox; }

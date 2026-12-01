@@ -8,7 +8,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-// handles the waves, the break between them and extraction
+// handles the waves, the breaks and extraction
 public class WaveManager {
     public enum Phase { FIGHTING, INTERMISSION, EXTRACTION, EXTRACTED }
 
@@ -48,7 +48,7 @@ public class WaveManager {
         listeners.add(listener);
     }
 
-    // wave 1 starts right away, add listeners before this
+    // wave 1 starts right away so add listeners first
     public void start() {
         startWave(1);
     }
@@ -84,7 +84,7 @@ public class WaveManager {
     }
 
     private void updateExtraction(float delta) {
-        // resets if the player leaves the zone
+        // resets if u leave the zone
         extractionTimer = extractionZone.contains(playerCenter) ? extractionTimer + delta : 0f;
         if (extractionTimer >= EXTRACTION_SECONDS) {
             phase = Phase.EXTRACTED;
@@ -111,8 +111,8 @@ public class WaveManager {
         }
     }
 
-    // used by Guards and King, summoned enemies count for clearing the wave
-    // enemies can call this while updating, they get added next frame
+    // for Guards and King, summoned enemies also have to die to clear the wave
+    // gets added next frame, changing the list mid loop would crash
     public void summon(EnemyType type, float x, float y) {
         if (phase != Phase.FIGHTING || enemies.size() + arriving.size() >= MAX_ALIVE) return;
         arriving.add(enemyFactory.create(type, x, y, wave.getDifficulty()));

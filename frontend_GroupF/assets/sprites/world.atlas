@@ -1,0 +1,163 @@
+world.png
+size: 512, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+building11
+  bounds: 0, 0, 144, 148
+building1
+  bounds: 146, 0, 144, 132
+building2
+  bounds: 292, 0, 144, 132
+building5
+  bounds: 0, 150, 144, 132
+building6
+  bounds: 146, 150, 144, 132
+building7
+  bounds: 292, 150, 144, 132
+building8
+  bounds: 0, 284, 144, 132
+building9
+  bounds: 146, 284, 64, 132
+building10
+  bounds: 212, 284, 64, 132
+building12
+  bounds: 278, 284, 64, 132
+building13
+  bounds: 344, 284, 64, 132
+building14
+  bounds: 0, 418, 144, 132
+building3
+  bounds: 146, 418, 64, 116
+building4
+  bounds: 212, 418, 64, 116
+pole
+  bounds: 278, 418, 32, 64
+lamp
+  bounds: 312, 418, 48, 60
+lamp_left
+  bounds: 362, 418, 48, 60
+lamp_right
+  bounds: 412, 418, 48, 60
+bridge
+  bounds: 0, 552, 256, 50
+ronda
+  bounds: 258, 552, 38, 48
+tree1
+  bounds: 298, 552, 36, 46
+tree2
+  bounds: 336, 552, 36, 46
+halte
+  bounds: 374, 552, 64, 46
+cart
+  bounds: 440, 552, 34, 40
+pillar
+  bounds: 476, 552, 16, 40
+car_red
+  bounds: 0, 604, 20, 38
+car_white
+  bounds: 22, 604, 20, 38
+car_black
+  bounds: 44, 604, 20, 38
+angkot
+  bounds: 66, 604, 20, 38
+fridge
+  bounds: 88, 604, 18, 38
+wardrobe
+  bounds: 108, 604, 20, 36
+tent
+  bounds: 130, 604, 36, 34
+swing
+  bounds: 168, 604, 32, 32
+bed
+  bounds: 202, 604, 18, 32
+in_wallback
+  bounds: 222, 604, 16, 30
+shelf1
+  bounds: 240, 604, 16, 30
+shelf2
+  bounds: 258, 604, 16, 30
+jemuran
+  bounds: 276, 604, 48, 30
+wall
+  bounds: 326, 604, 16, 28
+bench
+  bounds: 344, 604, 34, 28
+copier
+  bounds: 380, 604, 20, 28
+washer
+  bounds: 402, 604, 18, 28
+motor
+  bounds: 422, 604, 14, 26
+etalase
+  bounds: 438, 604, 32, 26
+table
+  bounds: 472, 604, 30, 26
+tv
+  bounds: 0, 644, 24, 26
+bush1
+  bounds: 26, 644, 32, 24
+bush2
+  bounds: 60, 644, 32, 24
+crate
+  bounds: 94, 644, 18, 24
+barrel
+  bounds: 114, 644, 14, 22
+counter
+  bounds: 130, 644, 32, 22
+tyres
+  bounds: 164, 644, 18, 22
+barrier
+  bounds: 184, 644, 32, 20
+sack
+  bounds: 218, 644, 20, 20
+campfire
+  bounds: 240, 644, 16, 20
+trash
+  bounds: 258, 644, 20, 18
+gas
+  bounds: 280, 644, 20, 18
+zombie
+  bounds: 302, 644, 16, 16
+in_wall
+  bounds: 320, 644, 16, 16
+sign_tin
+  bounds: 338, 644, 16, 16
+  split: 4, 4, 4, 4
+sign_light
+  bounds: 356, 644, 16, 16
+  split: 4, 4, 4, 4
+sign_cloth
+  bounds: 374, 644, 16, 16
+  split: 4, 4, 4, 4
+sign_wood
+  bounds: 392, 644, 16, 16
+  split: 4, 4, 4, 4
+shade_side
+  bounds: 410, 644, 12, 16
+shade_flat
+  bounds: 424, 644, 16, 16
+exit_mark
+  bounds: 442, 644, 16, 16
+cat
+  bounds: 460, 644, 14, 14
+shadow
+  bounds: 476, 644, 24, 12
+note_strip
+  bounds: 0, 672, 12, 12
+  split: 3, 3, 3, 3
+note_paper
+  bounds: 14, 672, 12, 12
+  split: 3, 3, 3, 3
+note_hang
+  bounds: 28, 672, 12, 12
+  split: 4, 4, 5, 3
+note_box
+  bounds: 42, 672, 12, 12
+  split: 3, 3, 3, 3
+white
+  bounds: 56, 672, 4, 4
+bar_back
+  bounds: 62, 672, 20, 4
+bar_red
+  bounds: 84, 672, 20, 4

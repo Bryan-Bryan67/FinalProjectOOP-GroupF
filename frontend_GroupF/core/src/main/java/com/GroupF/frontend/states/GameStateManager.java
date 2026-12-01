@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 // stack of states, only the top one updates
-// changes are done after update so a state is not disposed while running
+// swap after update so a state isnt disposed while its still running
 public class GameStateManager {
     private final List<GameState> stack = new ArrayList<>();
     private final List<Runnable> pending = new ArrayList<>();

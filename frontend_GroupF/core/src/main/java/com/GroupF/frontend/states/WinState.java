@@ -5,7 +5,7 @@ import com.badlogic.gdx.graphics.Color;
 
 public class WinState extends MenuState {
     public WinState(GameStateManager states, Assets assets, int points) {
-        super(states, assets, "EXTRACTED", "You survived Margonda    Points: " + points, Color.GOLD);
+        super(states, assets, "You got out", points + " points", new Color(0.2f, 0.5f, 0.3f, 1f));
         addOption("Play again", () -> states.set(new PlayState(states, assets)));
         addOption("Main menu", () -> states.set(new MainMenuState(states, assets)));
     }
