@@ -1,14 +1,17 @@
 package com.GroupF.frontend.objects.enemies;
 
 
+import com.GroupF.frontend.objects.GameObject;
+import com.GroupF.frontend.objects.Player;
+import com.GroupF.frontend.objects.drops.DropType;
 import com.GroupF.frontend.systems.AssetManager;
 import com.badlogic.gdx.math.Rectangle;
 
-public class Enemy {
+public class Enemy extends GameObject {
     public String name;
     public int hp;
     public int maxHp;
-    protected ItemType itemDrop = null;
+    protected DropType itemDrop = null;
     protected boolean damageable = true;
     protected boolean collidable = true;
     protected boolean rangedAttack = false;
@@ -26,7 +29,7 @@ public class Enemy {
     }
 
     public Enemy(float x, float y, float width, float height, String name, int hp, long scoreValue, EntityMovementPattern movementPattern) {
-        super(x, y, width, height,0);
+        super(x, y, width, height,);
         this.name = name;
         this.hp = hp;
         this.maxHp= hp;
@@ -93,8 +96,8 @@ public class Enemy {
     public int getHp() {
         return hp;
     }
-    public ItemType getItemDrop() { return itemDrop; }
-    public void setItemDrop(ItemType itemDrop) { this.itemDrop = itemDrop; }
+    public DropType getItemDrop() { return itemDrop; }
+    public void setItemDrop(DropType itemDrop) { this.itemDrop = itemDrop; }
     public boolean isDamageable() { return damageable; }
     public void setDamageable(boolean damageable) { this.damageable = damageable; }
     public boolean isCollidable() { return collidable; }
