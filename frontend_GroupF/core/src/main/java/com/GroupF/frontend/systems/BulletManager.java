@@ -1,5 +1,6 @@
 package com.GroupF.frontend.systems;
-
+//singleton
+import com.GroupF.frontend.map.GameMap;
 import com.GroupF.frontend.objects.bullets.Bullet;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
@@ -29,11 +30,24 @@ public class BulletManager {
     }
 
     public void update(float delta, float screenWidth, float screenHeight) {
+        update(delta, screenWidth, screenHeight, null);
+    }
+
+    public void update(float delta, GameMap map) {
+        if (map == null) return;
+        update(delta, map.getWidth(), map.getHeight(), map);
+    }
+
+    private void update(float delta, float mapWidth, float mapHeight, GameMap map) {
         Iterator<Bullet> it = activeBullets.iterator();
         while (it.hasNext()) {
             Bullet bullet = it.next();
             bullet.update(delta);
-            if (bullet.isDestroyed() || bullet.isOffScreen(screenWidth, screenHeight)) {
+            boolean hitWall = map != null && map.isSolidAt(
+                    bullet.getX() + bullet.getWidth() / 2f,
+                    bullet.getY() + bullet.getHeight() / 2f
+            );
+            if (bullet.isDestroyed() || hitWall || bullet.isOffScreen(mapWidth, mapHeight)) {
                 bullet.destroy();
                 it.remove();
                 bulletPool.offer(bullet);
