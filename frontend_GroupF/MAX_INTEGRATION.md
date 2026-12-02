@@ -21,6 +21,7 @@ Everything is connected in `PlayState`.
 - make an `EnemyFactory` to replace `DemoEnemyFactory`, multiply the stats by `Difficulty`
 - move with `world.getMap().directionToPlayer()` and `move()`, hitbox under 32 so it fits between buildings
 - Guards and King use `world.summon(type, x, y)`
+- Guards and King also implement `Boss` so the HUD shows their health bar
 
 **Rifano**
 - `Player` implements `PlayerActor`, replaces `DemoPlayer`

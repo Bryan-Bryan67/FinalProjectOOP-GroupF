@@ -21,7 +21,7 @@ import java.util.List;
 
 // the Margonda map, loaded from the Tiled file
 // floor is tiles, anything standing up is a prop in the "objects" layer
-public class GameMap implements Disposable {
+public class GameMap implements TileGrid, Disposable {
     // sprites are 16px but drawn 2x bigger
     public static final float SCALE = 2f;
 
@@ -82,7 +82,8 @@ public class GameMap implements Disposable {
             case "prop":
                 TextureRegion sprite = assets.world.findRegion(object.getName());
                 if (sprite == null) throw new IllegalStateException("No sprite called " + object.getName());
-                if (object.getName().startsWith("building")) {
+                // anything with a sign property is a building, even if the sign is empty
+                if (properties.containsKey("sign")) {
                     Building building = new Building(sprite, area, properties, assets);
                     props.add(building);
                     buildings.add(building);
@@ -160,11 +161,13 @@ public class GameMap implements Disposable {
         return isSolidTile(tileAt(worldX), tileAt(worldY));
     }
 
-    boolean isSolidTile(int x, int y) {
+    @Override
+    public boolean isSolidTile(int x, int y) {
         return x < 0 || y < 0 || x >= columns || y >= rows || solid[x][y];
     }
 
-    int tileAt(float world) {
+    @Override
+    public int tileAt(float world) {
         return (int) Math.floor(world / tileSize);
     }
 
@@ -177,9 +180,9 @@ public class GameMap implements Disposable {
         flowField.update(player);
     }
 
-    public int getColumns() { return columns; }
-    public int getRows() { return rows; }
-    public float getTileSize() { return tileSize; }
+    @Override public int getColumns() { return columns; }
+    @Override public int getRows() { return rows; }
+    @Override public float getTileSize() { return tileSize; }
     public float getWidth() { return columns * tileSize; }
     public float getHeight() { return rows * tileSize; }
     public Vector2 getPlayerSpawn() { return playerSpawn; }

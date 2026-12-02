@@ -15,7 +15,9 @@ public class WaveManager {
     public static final float INTERMISSION_SECONDS = 10f;
     public static final float EXTRACTION_SECONDS = 3f;
     private static final int MAX_ALIVE = 25;
-    private static final float MIN_SPAWN_DISTANCE = 350f;
+    static final float MIN_SPAWN_DISTANCE = 350f;
+    // the map is big, spawning too far means waiting ages for them to walk over
+    static final float MAX_SPAWN_DISTANCE = 1100f;
 
     private final WaveFactory waveFactory;
     private final EnemyFactory enemyFactory;
@@ -119,12 +121,18 @@ public class WaveManager {
     }
 
     private Vector2 pickSpawnPoint() {
-        List<Vector2> far = new ArrayList<>();
+        List<Vector2> inRange = new ArrayList<>();
+        Vector2 closest = null;
         for (Vector2 point : spawnPoints) {
-            if (point.dst(playerCenter) >= MIN_SPAWN_DISTANCE) far.add(point);
+            float distance = point.dst(playerCenter);
+            if (distance < MIN_SPAWN_DISTANCE) continue;
+            if (distance <= MAX_SPAWN_DISTANCE) inRange.add(point);
+            if (closest == null || distance < closest.dst(playerCenter)) closest = point;
         }
-        List<Vector2> choices = far.isEmpty() ? spawnPoints : far;
-        return choices.get(random.nextInt(choices.size()));
+        if (!inRange.isEmpty()) return inRange.get(random.nextInt(inRange.size()));
+        // nothing in range, use the nearest one thats not too close
+        if (closest != null) return closest;
+        return spawnPoints.get(random.nextInt(spawnPoints.size()));
     }
 
     public List<WaveEnemy> getEnemies() { return readOnlyEnemies; }

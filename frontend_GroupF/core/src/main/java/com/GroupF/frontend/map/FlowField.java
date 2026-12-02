@@ -11,14 +11,14 @@ class FlowField {
     private static final int[][] NEIGHBOURS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
     private static final int UNREACHABLE = Integer.MAX_VALUE;
 
-    private final GameMap map;
+    private final TileGrid map;
     private final int[] distance;
     private final int[] queue;
     private final Vector2 target = new Vector2();
     private int targetX = -1;
     private int targetY = -1;
 
-    FlowField(GameMap map) {
+    FlowField(TileGrid map) {
         this.map = map;
         distance = new int[map.getColumns() * map.getRows()];
         queue = new int[distance.length];

@@ -1,5 +1,7 @@
 package com.GroupF.frontend;
 
+import com.GroupF.frontend.hud.BestScores;
+import com.GroupF.frontend.hud.LocalScoreStore;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
@@ -27,6 +29,8 @@ public class Assets implements Disposable {
     public final Texture cone = linear(new Texture("sprites/cone.png"));
     public final Texture player = new Texture("PlayerWeapons1.png");
 
+    public final NinePatch key = ui.createPatch("key");
+    public final BestScores bestScores = new BestScores(new LocalScoreStore());
     public final NinePatch paper = ui.createPatch("paper");
     public final NinePatch panel = ui.createPatch("panel");
     public final NinePatch button = ui.createPatch("button");
@@ -35,7 +39,7 @@ public class Assets implements Disposable {
 
     public Assets() {
         font.setUseIntegerPositions(true);
-        for (NinePatch patch : new NinePatch[]{paper, panel, button, buttonOn}) patch.scale(2f, 2f);
+        for (NinePatch patch : new NinePatch[]{paper, panel, button, buttonOn, key}) patch.scale(2f, 2f);
     }
 
     private static Texture linear(Texture texture) {

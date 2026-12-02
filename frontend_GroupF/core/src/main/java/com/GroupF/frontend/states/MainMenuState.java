@@ -1,10 +1,12 @@
 package com.GroupF.frontend.states;
 
 import com.GroupF.frontend.Assets;
+import com.GroupF.frontend.hud.BestScores;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.utils.Align;
 
 public class MainMenuState extends MenuState {
     private static final int WALKERS = 6;
@@ -12,6 +14,7 @@ public class MainMenuState extends MenuState {
     public MainMenuState(GameStateManager states, Assets assets) {
         super(states, assets, "", "", Color.WHITE);
         addOption("Play", () -> states.set(new PlayState(states, assets)));
+        addOption("Controls", () -> states.push(new ControlsState(states, assets)));
         addOption("Quit", () -> Gdx.app.exit());
     }
 
@@ -56,5 +59,10 @@ public class MainMenuState extends MenuState {
         // makes the sign swing a bit
         float angle = MathUtils.sin(getTime() * 1.1f) * 0.8f;
         assets.batch.draw(logo, (width - w) / 2f, height * 0.6f, w / 2f, h, w, h, 1f, 1f, angle);
+        BestScores best = assets.bestScores;
+        if (best.hasPlayed()) {
+            String text = "Best " + best.getPoints() + "   wave " + best.getWave() + (best.getWins() > 0 ? "   got out " + best.getWins() + "x" : "");
+            assets.text(text, width / 2f, height * 0.57f, 1f, Color.LIGHT_GRAY, Align.center);
+        }
     }
 }

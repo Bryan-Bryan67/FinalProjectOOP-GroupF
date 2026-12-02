@@ -38,6 +38,7 @@ public abstract class MenuState extends GameState {
     private final List<Option> options = new ArrayList<>();
     private final Vector2 mouse = new Vector2();
     private int selected;
+    private float buttonTop = 0.43f;
     private float time;
 
     protected MenuState(GameStateManager states, Assets assets, String title, String subtitle, Color titleColor) {
@@ -50,6 +51,14 @@ public abstract class MenuState extends GameState {
     protected void addOption(String label, Runnable action) {
         options.add(new Option(label, action));
     }
+
+    // lower = buttons further down the screen, 0.43 by default
+    protected void setButtonTop(float buttonTop) {
+        this.buttonTop = buttonTop;
+    }
+
+    // for anything extra between the title and the buttons
+    protected void drawContent(float width, float height) { }
 
     protected float getTime() {
         return time;
@@ -83,7 +92,7 @@ public abstract class MenuState extends GameState {
 
     private Rectangle button(int i) {
         float x = (ui.getWorldWidth() - BUTTON_WIDTH) / 2f;
-        return new Rectangle(x, ui.getWorldHeight() * 0.43f - i * (BUTTON_HEIGHT + GAP), BUTTON_WIDTH, BUTTON_HEIGHT);
+        return new Rectangle(x, ui.getWorldHeight() * buttonTop - i * (BUTTON_HEIGHT + GAP), BUTTON_WIDTH, BUTTON_HEIGHT);
     }
 
     @Override
@@ -94,6 +103,7 @@ public abstract class MenuState extends GameState {
         assets.batch.begin();
         drawBackground(width, height);
         drawTitle(width, height);
+        drawContent(width, height);
 
         TextureRegion arrow = assets.ui.findRegion("icon_go");
         for (int i = 0; i < options.size(); i++) {

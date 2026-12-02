@@ -27,6 +27,7 @@ button_on
   split: 6, 6, 6, 6
 key
   bounds: 326, 80, 18, 18
+  split: 4, 4, 4, 6
 post
   bounds: 346, 80, 6, 16
 icon_metal
@@ -52,5 +53,7 @@ bar
   split: 4, 4, 4, 4
 bar_fill
   bounds: 32, 116, 4, 6
+boss_fill
+  bounds: 38, 116, 4, 6
 white
-  bounds: 38, 116, 4, 4
+  bounds: 44, 116, 4, 4

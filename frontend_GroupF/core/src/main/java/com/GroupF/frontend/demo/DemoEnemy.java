@@ -23,7 +23,8 @@ public class DemoEnemy implements WaveEnemy {
     private final float size;
     private final Color color;
     private final EnemyType[] summons;
-    private float health;
+    protected float health;
+    protected final float maxHealth;
     private float attackTimer;
     private float hurtTimer;
     private float summonTimer = 4f;
@@ -36,6 +37,7 @@ public class DemoEnemy implements WaveEnemy {
         sprite = assets.world.findRegion("zombie");
         shadow = assets.world.findRegion("shadow");
         this.health = health * difficulty.health;
+        maxHealth = this.health;
         this.damage = damage * difficulty.damage;
         this.speed = speed * difficulty.speed;
         this.size = size;

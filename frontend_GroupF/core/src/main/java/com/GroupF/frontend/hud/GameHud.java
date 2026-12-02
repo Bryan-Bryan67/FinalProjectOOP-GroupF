@@ -1,7 +1,9 @@
 package com.GroupF.frontend.hud;
 
 import com.GroupF.frontend.Assets;
+import com.GroupF.frontend.waves.Boss;
 import com.GroupF.frontend.waves.Wave;
+import com.GroupF.frontend.waves.WaveEnemy;
 import com.GroupF.frontend.waves.WaveListener;
 import com.GroupF.frontend.waves.WaveManager;
 import com.GroupF.frontend.world.GameClock;
@@ -24,6 +26,7 @@ public class GameHud implements PointsListener, MaterialsListener, WaveListener 
     private final Map<MaterialType, Integer> materials = new EnumMap<>(MaterialType.class);
     private int points;
     private float shownPoints;
+    private float shownBoss = 1f;
     private String banner = "";
     private float bannerTimer;
 
@@ -60,6 +63,7 @@ public class GameHud implements PointsListener, MaterialsListener, WaveListener 
         drawMaterials(width, height);
         drawWave(width, height, waves);
         drawClock(width, height, clock);
+        drawBoss(width, height, waves);
         drawBanner(width, height);
         if (waves.getExtractionProgress() > 0f) drawExtraction(width, waves);
         if (toExit != null) drawExitArrow(width, height, toExit);
@@ -111,6 +115,28 @@ public class GameHud implements PointsListener, MaterialsListener, WaveListener 
     private void drawClock(float width, float height, GameClock clock) {
         assets.panel.draw(assets.batch, width / 2f - 74f, height - 90f, 148f, 34f);
         assets.text("Day " + clock.getDay() + "  " + clock.getText(), width / 2f, height - 65f, 2f, BONE, Align.center);
+    }
+
+    private void drawBoss(float width, float height, WaveManager waves) {
+        Boss boss = null;
+        for (WaveEnemy enemy : waves.getEnemies()) {
+            if (enemy instanceof Boss && enemy.isAlive()) {
+                boss = (Boss) enemy;
+                break;
+            }
+        }
+        if (boss == null) {
+            shownBoss = 1f;
+            return;
+        }
+        // drains smoothly instead of jumping
+        shownBoss = MathUtils.lerp(shownBoss, boss.getHealthFraction(), 0.15f);
+        float left = width / 2f - 170f;
+        float y = height - 146f;
+        assets.panel.draw(assets.batch, left, y, 340f, 50f);
+        assets.text(boss.getBossName(), width / 2f, y + 40f, 2f, BONE, Align.center);
+        assets.bar.draw(assets.batch, left + 12f, y + 8f, 316f, 14f);
+        assets.batch.draw(assets.ui.findRegion("boss_fill"), left + 15f, y + 11f, 310f * shownBoss, 8f);
     }
 
     private void drawBanner(float width, float height) {
