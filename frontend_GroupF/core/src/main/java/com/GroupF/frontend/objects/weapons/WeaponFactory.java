@@ -2,10 +2,9 @@ package com.GroupF.frontend.objects.weapons;
 
 import com.GroupF.frontend.objects.weapons.strategies.*;
 
-/**
- * Factory Pattern:
- * Centralizes creation of all Melee and Ranged weapons with their specific stats and attack strategies.
- */
+//Factory Pattern
+//creation of all Melee and Ranged weapons
+
 public class WeaponFactory {
     public enum WeaponId {
         KNIFE,
