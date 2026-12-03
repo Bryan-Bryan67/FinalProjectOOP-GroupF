@@ -4,44 +4,37 @@ package com.GroupF.frontend.objects.enemies;
 import com.GroupF.frontend.objects.GameObject;
 import com.GroupF.frontend.objects.Player;
 import com.GroupF.frontend.objects.drops.DropType;
+import com.GroupF.frontend.patterns.entityStrategy.EntityMovementPattern;
 import com.GroupF.frontend.systems.AssetManager;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Rectangle;
 
-public class Enemy extends GameObject {
-    public String name;
-    public int hp;
-    public int maxHp;
+public abstract class Enemy extends GameObject {
+    protected String name;
+    protected float hp;
+    protected float maxHp;
+    protected int damage;
     protected DropType itemDrop = null;
     protected boolean damageable = true;
     protected boolean collidable = true;
-    protected boolean rangedAttack = false;
+    protected float attackRange;
     protected boolean canSummon = false;
+    protected float armor;
     protected float shotHitboxWidth = 0f;
     protected float shotHitboxHeight = 0f;
     protected long scoreValue;
+    protected EntityMovementPattern movementStrategy;
+    protected float baseSpeed;
 
-    public Enemy(String name, int hp) {
-        super();
+    public Enemy(String name, float x, float y, float width, float height, float hp, int damage, float speed, long scoreValue, Color color, MovementStrategy movementStrategy) {
+        super(x, y, width, height, speed, color);
         this.name = name;
         this.hp = hp;
         this.maxHp= hp;
-        this.scoreValue=100;
-    }
-
-    public Enemy(float x, float y, float width, float height, String name, int hp, long scoreValue, EntityMovementPattern movementPattern) {
-        super(x, y, width, height,);
-        this.name = name;
-        this.hp = hp;
-        this.maxHp= hp;
-        this.scoreValue=0;
-    }
-
-    public Enemy(float x, float y, float width, float height, String name, int hp, long scoreValue, ShootingPattern shootingPattern, EntityMovementPattern movementPattern) {
-        super(x, y, width, height, 0, shootingPattern, movementPattern);
-        this.name = name;
-        this.hp = hp;
-        this.maxHp = hp;
-        this.scoreValue = scoreValue;
+        this.scoreValue=scoreValue;
+        this.damage=damage;
+        this.baseSpeed=speed;
+        this.movementStrategy=movementStrategy;
     }
 
     public boolean takeDamage(int damage) {
@@ -64,10 +57,10 @@ public class Enemy extends GameObject {
     }
 
     public void attack(Player player, int damage) {
-        // 1. Display information that the Enemy is attacking the Player, in the format: [EnemyName] unleashes bullet barrage on [PlayerName]!
-        System.out.println(name + " unleashes bullet barrage on " + player.name + "!");
-        // 2. Call the Player's takeDamage() method using the given damage.
-        player.takeDamage(damage);
+        if (isAlive()) {
+            System.out.println(name + " unleashes bullet barrage on Player!");
+            player.takeDamage(damage);
+        }
     }
 
     public boolean isAlive() {
