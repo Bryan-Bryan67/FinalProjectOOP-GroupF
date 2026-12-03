@@ -1,6 +1,5 @@
 package com.GroupF.frontend.objects.enemies;
 
-
 import com.GroupF.frontend.objects.GameObject;
 import com.GroupF.frontend.objects.Player;
 import com.GroupF.frontend.objects.drops.DropType;
@@ -24,41 +23,47 @@ public abstract class Enemy extends GameObject {
     protected float shotHitboxHeight = 0f;
     protected long scoreValue;
     protected EntityMovementPattern movementStrategy;
-    protected float baseSpeed;
 
-    public Enemy(String name, float x, float y, float width, float height, float hp, int damage, float speed, long scoreValue, Color color, MovementStrategy movementStrategy) {
+    public Enemy(String name, float x, float y, float width, float height, float hp, int damage, float speed, long scoreValue, Color color, EntityMovementPattern movementStrategy) {
         super(x, y, width, height, speed, color);
         this.name = name;
         this.hp = hp;
         this.maxHp= hp;
         this.scoreValue=scoreValue;
         this.damage=damage;
-        this.baseSpeed=speed;
         this.movementStrategy=movementStrategy;
     }
 
+    public void move(Player player, float delta){
+        if (movementStrategy!=null && isAlive()){
+            movementStrategy.move(this, player, delta);
+        }
+    }
     public boolean takeDamage(int damage) {
         boolean wasAlive = isAlive();
-        this.hp -= damage;
-        if (!damageable) {
+        if (!damageable || !isAlive() || damage<=0) {
             return false;
         }
+        this.hp -= damage;
         if (this.hp < 0) {
             this.hp = 0;
         }
         System.out.println(name + " took " + damage + " damage! HP: " + this.hp + "/" + this.maxHp);
         if (wasAlive && this.hp == 0) {
-            System.out.println(name + " was defeated!");
-            AssetManager.getInstance().playSound("enemy_death");
-            destroy();
+            death();
             return true;
         }
         return false;
     }
 
+    protected void death(){
+        System.out.println(name + " has been defeated");
+        AssetManager.getInstance().playSound("enemy_death");
+        destroy();
+    }
     public void attack(Player player, int damage) {
         if (isAlive()) {
-            System.out.println(name + " unleashes bullet barrage on Player!");
+            System.out.println(name + " attacks Player!");
             player.takeDamage(damage);
         }
     }
@@ -71,22 +76,22 @@ public abstract class Enemy extends GameObject {
     public String getName(){
         return name;
     }
-    public void setName(){
+    public void setName(String name){
         this.name=name;
     }
-    public int getMaxHp(){
+    public float getMaxHp(){
         return maxHp;
     }
-    public void setHp(int hp) {
-        this.hp = Math.max(0, hp);
+    public void setHp(float hp) {
+        this.hp = Math.max(0, Math.min(hp, maxHp));
     }
     public long getScoreValue(){
         return scoreValue;
     }
-    public void setScoreValue(){
+    public void setScoreValue(long scoreValue){
         this.scoreValue=scoreValue;
     }
-    public int getHp() {
+    public float getHp() {
         return hp;
     }
     public DropType getItemDrop() { return itemDrop; }
