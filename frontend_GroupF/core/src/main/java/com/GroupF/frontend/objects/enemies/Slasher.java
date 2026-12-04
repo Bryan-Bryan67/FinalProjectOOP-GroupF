@@ -8,10 +8,10 @@ public class Slasher extends Enemy{
     private float attackTimer=0f;
 
     public Slasher(float x, float y){
-        super("Slasher", x, y, 16, 15, 50, 10, 100, 100, Color.RED, new ChaseMovement());
+        super("Slasher", x, y, 16, 16, 100, 15, 100, 100, Color.RED, new ChaseMovement());
     }
     public void checkPlayerCollision(Player player, float delta){
-        if(!isAlive() || !collidable){
+        if(!isAlive() || !collidable || player==null){
             return;
         }
 

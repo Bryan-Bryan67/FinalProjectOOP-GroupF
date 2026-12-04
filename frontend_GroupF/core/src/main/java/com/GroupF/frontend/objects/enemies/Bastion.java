@@ -8,7 +8,7 @@ public class Bastion extends Enemy{
     private float attackTimer=0f;
 
     public Bastion(float x, float y){
-        super("Bastion", x, y, 16, 15, 100, 10, 70, 150, Color.GRAY, new ChaseMovement());
+        super("Bastion", x, y, 16, 16, 200, 15, 70, 150, Color.GRAY, new ChaseMovement());
         this.armor=5;
     }
     public void checkPlayerCollision(Player player, float delta){
