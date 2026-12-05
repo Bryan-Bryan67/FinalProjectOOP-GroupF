@@ -1,10 +1,12 @@
 package com.GroupF.frontend.states;
 
 import com.GroupF.frontend.Assets;
+import com.GroupF.frontend.network.ScoreboardFacade;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.utils.Align;
 
 public class MainMenuState extends MenuState {
     private static final int WALKERS = 6;
@@ -12,6 +14,8 @@ public class MainMenuState extends MenuState {
     public MainMenuState(GameStateManager states, Assets assets) {
         super(states, assets, "", "", Color.WHITE);
         addOption("Play", () -> states.set(new PlayState(states, assets)));
+        addOption("Account", () -> states.push(new AccountState(states, assets)));
+        addOption("Leaderboard", () -> states.push(new LeaderboardState(states, assets)));
         addOption("Quit", () -> Gdx.app.exit());
     }
 
@@ -56,5 +60,12 @@ public class MainMenuState extends MenuState {
         // makes the sign swing a bit
         float angle = MathUtils.sin(getTime() * 1.1f) * 0.8f;
         assets.batch.draw(logo, (width - w) / 2f, height * 0.6f, w / 2f, h, w, h, 1f, 1f, angle);
+
+        ScoreboardFacade facade = ScoreboardFacade.getInstance();
+        String accountLabel = facade.isLoggedIn()
+            ? "Account: " + facade.getCurrentUsername()
+            : "Guest (log in under Account to save scores)";
+        Color accountColor = facade.isLoggedIn() ? new Color(0.75f, 0.95f, 0.78f, 1f) : new Color(0.95f, 0.85f, 0.65f, 1f);
+        assets.text(accountLabel, width / 2f, height * 0.57f, 1.3f, accountColor, Align.center);
     }
 }

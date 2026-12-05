@@ -19,7 +19,6 @@ public class SpreadShotStrategy implements AttackStrategy {
     }
 
     public SpreadShotStrategy() {
-        // PDF specifies: "Shoots 8 bullets in a single fire"
         this(8, 36.0f, 480f);
     }
 
