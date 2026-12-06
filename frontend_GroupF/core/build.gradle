@@ -12,7 +12,8 @@ dependencies {
 // skips the unfinished classes: gradlew lwjgl3:run -PskipWip (or js make an empty .skipwip file)
 // delete this once main compiles
 if (project.hasProperty('skipWip') || rootProject.file('.skipwip').exists()) {
-  sourceSets.main.java.exclude 'com/GroupF/frontend/objects/**', 'com/GroupF/frontend/systems/**',
+  sourceSets.main.java.exclude 'com/GroupF/frontend/objects/**',
+    'com/GroupF/frontend/systems/BulletManager.java', 'com/GroupF/frontend/systems/CollisionReferee.java',
     'com/GroupF/frontend/commands/**', 'com/GroupF/frontend/observers/**', 'com/GroupF/frontend/ui/**',
     'com/GroupF/frontend/patterns/**',
     'com/GroupF/frontend/states/PlayerState.java', 'com/GroupF/frontend/states/NormalState.java',

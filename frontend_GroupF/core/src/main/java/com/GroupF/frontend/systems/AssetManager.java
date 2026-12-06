@@ -16,6 +16,7 @@ public class AssetManager {
     private Map<String, Texture> textureMap;
     private Map<String, Sound> soundMap;
     private Map<String, Music> musicMap;
+    private String currentMusicKey;
 
     private AssetManager() {
         textureRegionMap=new HashMap<>();
@@ -55,7 +56,10 @@ public class AssetManager {
         Texture tex = loadTexture(filename);
         if (tex != null) {
             TextureRegion[][] grid = TextureRegion.split(tex, tileWidth, tileHeight);
-            // TODO: Store the region grid[row][col] in textureRegionMap under this key
+            if (row < 0 || row >= grid.length || col < 0 || col >= grid[row].length) {
+                System.err.println("[AssetManager] Skipping '" + key + "': cell [" + row + "][" + col + "] out of bounds for " + filename + " (" + grid.length + " rows)");
+                return;
+            }
             textureRegionMap.put(key, grid[row][col]);
         }
     }
@@ -70,6 +74,10 @@ public class AssetManager {
         Texture tex = loadTexture(filename);
         if (tex != null) {
             TextureRegion[][] grid = TextureRegion.split(tex, tileWidth, tileHeight);
+            if (row < 0 || row >= grid.length || startCol < 0 || startCol + numFrames > grid[row].length) {
+                System.err.println("[AssetManager] Skipping animation '" + key + "': row " + row + " cols " + startCol + ".." + (startCol + numFrames - 1) + " out of bounds for " + filename);
+                return;
+            }
             TextureRegion[] frames=new TextureRegion[numFrames];
             for (int i = 0; i<numFrames; i++){
                 frames[i]=grid[row][startCol+i];
@@ -87,6 +95,10 @@ public class AssetManager {
         Texture tex = loadTexture(filename);
         if (tex != null) {
             TextureRegion[][] grid = TextureRegion.split(tex, tileWidth, tileHeight);
+            if (row < 0 || row >= grid.length || startCol < 0 || startCol + numFrames > grid[row].length) {
+                System.err.println("[AssetManager] Skipping flipped animation '" + key + "': row " + row + " cols " + startCol + ".." + (startCol + numFrames - 1) + " out of bounds for " + filename);
+                return;
+            }
             TextureRegion[] frames=new TextureRegion[numFrames];
             for (int i = 0; i<numFrames; i++){
                 TextureRegion frame=new TextureRegion(grid[row][startCol+i]);
@@ -285,16 +297,58 @@ public class AssetManager {
 
         //explosion (sprite by Tokka on itch.io)
         registerAnimationFromSheet("Explosion", "bk_explo_one.png", 64, 51, 0, 0,32, 0.04f, Animation.PlayMode.NORMAL);
+
+        // Sound effects
+        registerSoundFromAssets("ak_fire", "Audio FIles/ak_fire.wav");
+        registerSoundFromAssets("armor_recharge", "Audio FIles/ArmorRecharge.wav");
+        registerSoundFromAssets("bat_swing", "Audio FIles/Baseballbat_swing.wav");
+        registerSoundFromAssets("bastion_attack", "Audio FIles/Bastion_attack.wav");
+        registerSoundFromAssets("bastion_death", "Audio FIles/Bastion_death.wav");
+        registerSoundFromAssets("bomb_sfx", "Audio FIles/Bomb_Sfx.wav");
+        registerSoundFromAssets("guard_attack", "Audio FIles/Guard_attacks.wav");
+        registerSoundFromAssets("guard_death", "Audio FIles/Guard_death.wav");
+        registerSoundFromAssets("katana_swing", "Audio FIles/katana_swing.wav");
+        registerSoundFromAssets("king_attack", "Audio FIles/King_attack.wav");
+        registerSoundFromAssets("king_death", "Audio FIles/King_death.wav");
+        registerSoundFromAssets("knife_swing", "Audio FIles/knife_swing.wav");
+        registerSoundFromAssets("medkit_use", "Audio FIles/medkit_use.wav");
+        registerSoundFromAssets("menu_click", "Audio FIles/MenuButton_Click.wav");
+        registerSoundFromAssets("mutated_spit", "Audio FIles/Muatated_spit.wav");
+        registerSoundFromAssets("pistol_fire", "Audio FIles/pistol_fire.wav");
+        registerSoundFromAssets("player_death", "Audio FIles/Player_death.wav");
+        registerSoundFromAssets("player_walk_1", "Audio FIles/Player_walk (1).wav");
+        registerSoundFromAssets("player_walk_2", "Audio FIles/Player_walk (2).wav");
+        registerSoundFromAssets("shotgun_fire", "Audio FIles/shotgun_fire.wav");
+        registerSoundFromAssets("slasher_mutated_death", "Audio FIles/SlashernMutatedDeath.wav");
+        registerSoundFromAssets("slasher_hit", "Audio FIles/Slasher_hit.wav");
+        registerSoundFromAssets("sniper_fire", "Audio FIles/Sniper_fire.wav");
+        registerSoundFromAssets("wave_countdown", "Audio FIles/Wave_countdown.wav");
+
+        // Music tracks
+        registerMusicFromAssets("menu_music", "Audio FIles/Menu_music.mp3");
+        registerMusicFromAssets("early_music", "Audio FIles/Earlygame_music.mp3");
+        registerMusicFromAssets("mid_late_music", "Audio FIles/MidTolatewave_music.mp3");
+        registerMusicFromAssets("final_wave_music", "Audio FIles/FinalWave_music.mp3");
     }
 
     public void registerSoundFromAssets(String key, String filename){
-        Sound sound=Gdx.audio.newSound(Gdx.files.internal(filename));
-        soundMap.put(key, sound);
+        if (Gdx.audio == null || Gdx.files == null || !Gdx.files.internal(filename).exists()) return;
+        try {
+            Sound sound=Gdx.audio.newSound(Gdx.files.internal(filename));
+            soundMap.put(key, sound);
+        } catch (Exception e) {
+            System.err.println("[AssetManager] Skipping sound '" + key + "' (" + filename + "): " + e.getMessage());
+        }
     }
 
     public void registerMusicFromAssets(String key, String filename){
-        Music music=Gdx.audio.newMusic(Gdx.files.internal(filename));
-        musicMap.put(key, music);
+        if (Gdx.audio == null || Gdx.files == null || !Gdx.files.internal(filename).exists()) return;
+        try {
+            Music music=Gdx.audio.newMusic(Gdx.files.internal(filename));
+            musicMap.put(key, music);
+        } catch (Exception e) {
+            System.err.println("[AssetManager] Skipping music '" + key + "' (" + filename + "): " + e.getMessage());
+        }
     }
 
     public void playSound(String key){
@@ -306,9 +360,19 @@ public class AssetManager {
 
     public void playMusic(String key, boolean loops){
         Music music=musicMap.get(key);
-        if (music!=null){
-            music.setLooping(loops);
-            music.play();
+        if (music == null) return;
+        if (key.equals(currentMusicKey) && music.isPlaying()) return;
+        stopMusic();
+        currentMusicKey = key;
+        music.setLooping(loops);
+        music.play();
+    }
+
+    public void stopMusic(){
+        if (currentMusicKey != null) {
+            Music prev = musicMap.get(currentMusicKey);
+            if (prev != null) prev.stop();
+            currentMusicKey = null;
         }
     }
     public void dispose() {
@@ -326,5 +390,6 @@ public class AssetManager {
         textureMap.clear();
         soundMap.clear();
         musicMap.clear();
+        currentMusicKey = null;
     }
 }

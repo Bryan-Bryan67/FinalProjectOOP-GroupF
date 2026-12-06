@@ -7,6 +7,7 @@ import com.GroupF.frontend.hud.GameHud;
 import com.GroupF.frontend.hud.MaterialsCounter;
 import com.GroupF.frontend.hud.PointsCounter;
 import com.GroupF.frontend.map.GameMap;
+import com.GroupF.frontend.systems.AssetManager;
 import com.GroupF.frontend.waves.EnemyType;
 import com.GroupF.frontend.waves.Wave;
 import com.GroupF.frontend.waves.WaveEnemy;
@@ -91,6 +92,8 @@ public class PlayState extends GameState implements World, WaveListener {
         updateLight(delta);
         map.updateProps(delta, player.getHitbox());
         if (!player.isAlive()) {
+            AssetManager.getInstance().stopMusic();
+            AssetManager.getInstance().playSound("player_death");
             states.push(new GameOverState(states, assets, points.getPoints(), waves.getWave().getNumber()));
             return;
         }
@@ -171,7 +174,19 @@ public class PlayState extends GameState implements World, WaveListener {
         hud.render(ui.getWorldWidth(), ui.getWorldHeight(), waves, clock, directionToExit(exit), atBench() ? "F Craft" : "");
     }
 
-    @Override public void onWaveStarted(Wave wave) { }
+    @Override
+    public void onWaveStarted(Wave wave) {
+        AssetManager audio = AssetManager.getInstance();
+        audio.playSound("wave_countdown");
+        int n = wave.getNumber();
+        if (n >= 5) {
+            audio.playMusic("final_wave_music", true);
+        } else if (n >= 3) {
+            audio.playMusic("mid_late_music", true);
+        } else {
+            audio.playMusic("early_music", true);
+        }
+    }
     @Override public void onWaveCleared(Wave wave) { points.add(WAVE_BONUS * wave.getNumber()); }
     @Override public void onExtractionOpened() { }
     @Override public void onExtracted() { states.push(new WinState(states, assets, points.getPoints())); }
