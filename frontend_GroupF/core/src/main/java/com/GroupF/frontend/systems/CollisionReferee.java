@@ -34,7 +34,8 @@ public class CollisionReferee {
         if (player == null) return;
 
         if (dropPool != null) {
-            for (DropItem drop : dropPool.getActiveDrops()) {
+            // copy first, freeing a drop removes it from the list we'd be looping over (crashed when picking stuff up)
+            for (DropItem drop : new java.util.ArrayList<>(dropPool.getActiveDrops())) {
                 if (drop.isActive() && player.getHitbox().overlaps(drop.getHitbox())) {
                     player.collectDrop(drop);
                     dropPool.free(drop);
