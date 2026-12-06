@@ -46,6 +46,7 @@ public class Player extends GameObject implements PlayerActor {
     // State Pattern
     private PlayerState currentState;
 
+    public PlayerStats stats = new PlayerStats();
     // Inventory & Equipment
     private final Inventory inventory;
 
