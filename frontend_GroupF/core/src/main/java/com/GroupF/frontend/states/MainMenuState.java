@@ -2,6 +2,7 @@ package com.GroupF.frontend.states;
 
 import com.GroupF.frontend.Assets;
 import com.GroupF.frontend.network.ScoreboardFacade;
+import com.GroupF.frontend.systems.AssetManager;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -13,6 +14,7 @@ public class MainMenuState extends MenuState {
 
     public MainMenuState(GameStateManager states, Assets assets) {
         super(states, assets, "", "", Color.WHITE);
+        AssetManager.getInstance().playMusic("menu_music", true);
         addOption("Play", () -> states.set(new PlayState(states, assets)));
         addOption("Account", () -> states.push(new AccountState(states, assets)));
         addOption("Leaderboard", () -> states.push(new LeaderboardState(states, assets)));

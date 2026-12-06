@@ -2,6 +2,7 @@ package com.GroupF.frontend;
 
 import com.GroupF.frontend.states.GameStateManager;
 import com.GroupF.frontend.states.MainMenuState;
+import com.GroupF.frontend.systems.AssetManager;
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.ScreenUtils;
@@ -13,6 +14,7 @@ public class Main extends ApplicationAdapter {
     @Override
     public void create() {
         assets = new Assets();
+        AssetManager.getInstance().init();
         states = new GameStateManager();
         states.set(new MainMenuState(states, assets));
     }
@@ -35,5 +37,6 @@ public class Main extends ApplicationAdapter {
     public void dispose() {
         states.dispose();
         assets.dispose();
+        AssetManager.getInstance().dispose();
     }
 }

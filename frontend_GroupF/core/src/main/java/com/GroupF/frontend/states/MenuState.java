@@ -1,6 +1,7 @@
 package com.GroupF.frontend.states;
 
 import com.GroupF.frontend.Assets;
+import com.GroupF.frontend.systems.AssetManager;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
@@ -69,12 +70,16 @@ public abstract class MenuState extends GameState {
                 if (!button(i).contains(mouse)) continue;
                 selected = i;
                 if (clicked) {
+                    AssetManager.getInstance().playSound("menu_click");
                     options.get(i).action.run();
                     return;
                 }
             }
         }
-        if (pressed(Input.Keys.ENTER, Input.Keys.SPACE)) options.get(selected).action.run();
+        if (pressed(Input.Keys.ENTER, Input.Keys.SPACE)) {
+            AssetManager.getInstance().playSound("menu_click");
+            options.get(selected).action.run();
+        }
     }
 
     protected static boolean pressed(int a, int b) {
