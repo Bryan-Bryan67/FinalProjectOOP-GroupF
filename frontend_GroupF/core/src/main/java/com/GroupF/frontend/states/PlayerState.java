@@ -1,6 +1,6 @@
 package com.GroupF.frontend.states;
 
-import com.GroupF.frontend.objects.Player;
+import com.GroupF.frontend.objects.player.Player;
 
 /**
  * State Pattern:

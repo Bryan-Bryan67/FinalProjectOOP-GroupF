@@ -1,14 +1,15 @@
 package com.GroupF.frontend.objects.enemies;
 
-import com.GroupF.frontend.objects.Player;
+import com.GroupF.frontend.objects.player.Player;
 import com.GroupF.frontend.patterns.entityStrategy.ChaseMovement;
+import com.GroupF.frontend.systems.AssetManager;
 import com.badlogic.gdx.graphics.Color;
 
 public class Bastion extends Enemy{
     private float attackCooldown=1f;
     private float attackTimer=0f;
     public Bastion(float x, float y){
-        super("Bastion", x, y, 16, 16, 200, 15, 70, 150, Color.GRAY, new ChaseMovement());
+        super("Bastion", x, y, 18, 18, 200, 8, 55, 150, Color.GRAY, new ChaseMovement());
         this.armor=5;
         attackRange=16f;
     }
@@ -30,6 +31,7 @@ public class Bastion extends Enemy{
         float distance=(float)Math.sqrt(dx*dx+dy*dy);
         if(distance<=attackRange&&attackTimer<=0){
             attack(player, damage);
+            AssetManager.getInstance().playSound("bastion_attack");
             attackTimer=attackCooldown;
         }
     }

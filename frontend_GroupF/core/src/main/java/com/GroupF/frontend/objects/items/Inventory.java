@@ -47,3 +47,4 @@ public class Inventory {
     public int getItemCount(String itemId) {
         return items.getOrDefault(itemId, 0);
     }
+}

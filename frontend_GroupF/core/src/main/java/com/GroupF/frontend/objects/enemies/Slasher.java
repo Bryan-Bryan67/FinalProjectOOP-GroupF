@@ -1,7 +1,8 @@
 package com.GroupF.frontend.objects.enemies;
 
-import com.GroupF.frontend.objects.Player;
+import com.GroupF.frontend.objects.player.Player;
 import com.GroupF.frontend.patterns.entityStrategy.ChaseMovement;
+import com.GroupF.frontend.systems.AssetManager;
 import com.badlogic.gdx.graphics.Color;
 
 public class Slasher extends Enemy{
@@ -9,7 +10,7 @@ public class Slasher extends Enemy{
     private float attackTimer=0f;
 
     public Slasher(float x, float y){
-        super("Slasher", x, y, 16, 16, 100, 15, 100, 100, Color.RED, new ChaseMovement());
+        super("Slasher", x, y, 16, 16, 100, 5, 75, 100, Color.RED, new ChaseMovement());
         attackRange=16f;
     }
 
@@ -30,6 +31,7 @@ public class Slasher extends Enemy{
         float distance=(float)Math.sqrt(dx*dx+dy*dy);
         if(distance<=attackRange&&attackTimer<=0){
             attack(player, damage);
+            AssetManager.getInstance().playSound("slasher_hit");
             attackTimer=attackCooldown;
         }
     }

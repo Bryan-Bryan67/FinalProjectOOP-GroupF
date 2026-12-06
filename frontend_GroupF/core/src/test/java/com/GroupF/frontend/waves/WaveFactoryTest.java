@@ -12,9 +12,9 @@ class WaveFactoryTest {
     private final WaveFactory factory = new WaveFactory(new Random(1));
 
     @Test
-    void bossWavesOnlyHaveTheBoss() {
-        assertEquals(java.util.List.of(EnemyType.GUARDS), factory.create(WaveFactory.MINI_BOSS_WAVE).getEnemies());
-        assertEquals(java.util.List.of(EnemyType.KING), factory.create(WaveFactory.FINAL_WAVE).getEnemies());
+    void bossWavesHaveExpectedBosses() {
+        assertEquals(java.util.List.of(EnemyType.GUARDS, EnemyType.GUARDS), factory.create(WaveFactory.MINI_BOSS_WAVE).getEnemies());
+        assertEquals(java.util.List.of(EnemyType.KING, EnemyType.GUARDS, EnemyType.GUARDS), factory.create(WaveFactory.FINAL_WAVE).getEnemies());
     }
 
     @Test

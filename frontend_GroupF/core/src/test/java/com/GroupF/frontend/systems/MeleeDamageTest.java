@@ -1,6 +1,6 @@
 package com.GroupF.frontend.systems;
 
-import com.GroupF.frontend.objects.Player;
+import com.GroupF.frontend.objects.player.Player;
 import com.GroupF.frontend.objects.enemies.Slasher;
 import com.GroupF.frontend.waves.Difficulty;
 import com.GroupF.frontend.waves.EnemyAdapter;

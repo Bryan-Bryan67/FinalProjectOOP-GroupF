@@ -1,5 +1,7 @@
 package com.GroupF.frontend.objects;
 
+import com.GroupF.frontend.objects.player.Player;
+
 import com.GroupF.frontend.map.Barricade;
 import com.GroupF.frontend.map.GameMap;
 import com.GroupF.frontend.objects.enemies.Guards;

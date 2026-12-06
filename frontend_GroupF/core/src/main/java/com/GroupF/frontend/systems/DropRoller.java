@@ -11,9 +11,9 @@ class DropRoller {
 
     void roll(DropPool pool, float x, float y) {
         float r = MathUtils.random();
-        if (r < 0.45f) DropFactory.createDrop(pool, x, y, MATERIALS[MathUtils.random(MATERIALS.length - 1)], 1);
-        else if (r < 0.6f) DropFactory.createDrop(pool, x, y, DropType.AMMO, 16);
-        else if (r < 0.66f) DropFactory.createDrop(pool, x, y, DropType.HEALTH_ITEM, 1);
-        else if (r < 0.69f) DropFactory.createDrop(pool, x, y, DropType.ARMOR, 1);
+        if (r < 0.60f) DropFactory.createDrop(pool, x, y, MATERIALS[MathUtils.random(MATERIALS.length - 1)], MathUtils.random(1, 2));
+        else if (r < 0.78f) DropFactory.createDrop(pool, x, y, DropType.AMMO, 16);
+        else if (r < 0.87f) DropFactory.createDrop(pool, x, y, DropType.HEALTH_ITEM, 1);
+        else if (r < 0.93f) DropFactory.createDrop(pool, x, y, DropType.ARMOR, 1);
     }
 }

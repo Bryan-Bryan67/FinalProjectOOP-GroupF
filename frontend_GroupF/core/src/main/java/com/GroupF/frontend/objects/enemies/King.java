@@ -1,7 +1,8 @@
 package com.GroupF.frontend.objects.enemies;
 
-import com.GroupF.frontend.objects.Player;
+import com.GroupF.frontend.objects.player.Player;
 import com.GroupF.frontend.patterns.entityStrategy.ChaseMovement;
+import com.GroupF.frontend.systems.AssetManager;
 import com.GroupF.frontend.waves.EnemyType;
 import com.GroupF.frontend.world.World;
 import com.badlogic.gdx.graphics.Color;
@@ -12,7 +13,7 @@ public class King extends Enemy{
     float attackTimer=0f;
     float attackCooldown=1f;
     public King(float x, float y){
-        super("King", x, y, 16, 16, 500, 30, 70, 1000, Color.YELLOW, new ChaseMovement());
+        super("King", x, y, 16, 16, 1200, 18, 58, 1000, Color.YELLOW, new ChaseMovement());
         this.armor=10;
         canSummon=true;
         attackRange=20f;
@@ -34,6 +35,7 @@ public class King extends Enemy{
         float distance=(float)Math.sqrt(dx*dx+dy*dy);
         if(distance<=attackRange&&attackTimer<=0){
             attack(player, damage);
+            AssetManager.getInstance().playSound("king_attack");
             attackTimer=attackCooldown;
         }
     }

@@ -1,7 +1,7 @@
 package com.GroupF.frontend.waves;
 
 import com.GroupF.frontend.map.Barricade;
-import com.GroupF.frontend.objects.Player;
+import com.GroupF.frontend.objects.player.Player;
 import com.GroupF.frontend.objects.enemies.Bastion;
 import com.GroupF.frontend.objects.enemies.Enemy;
 import com.GroupF.frontend.objects.enemies.Guards;

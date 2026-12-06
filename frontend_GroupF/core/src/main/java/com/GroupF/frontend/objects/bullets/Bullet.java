@@ -39,8 +39,9 @@ public class Bullet extends GameObject {
         this.active = true;
         this.stateTime = 0f;
         this.lifeTime = 0f;
-        this.width = (penetrationCount > 1) ? 10f : 6f;
-        this.height = (penetrationCount > 1) ? 10f : 6f;
+        float size = !isPlayerBullet ? 14f : (penetrationCount > 1 ? 10f : 6f);
+        this.width = size;
+        this.height = size;
     }
 
     @Override

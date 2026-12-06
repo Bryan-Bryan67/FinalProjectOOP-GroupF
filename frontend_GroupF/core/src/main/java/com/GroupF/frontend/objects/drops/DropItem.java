@@ -2,7 +2,7 @@ package com.GroupF.frontend.objects.drops;
 
 import com.GroupF.frontend.objects.Collidable;
 import com.GroupF.frontend.objects.GameObject;
-import com.GroupF.frontend.objects.Player;
+import com.GroupF.frontend.objects.player.Player;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 

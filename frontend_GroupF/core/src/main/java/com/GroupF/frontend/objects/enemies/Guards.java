@@ -1,7 +1,8 @@
 package com.GroupF.frontend.objects.enemies;
 
-import com.GroupF.frontend.objects.Player;
+import com.GroupF.frontend.objects.player.Player;
 import com.GroupF.frontend.patterns.entityStrategy.ChaseMovement;
+import com.GroupF.frontend.systems.AssetManager;
 import com.GroupF.frontend.waves.EnemyType;
 import com.GroupF.frontend.world.World;
 import com.badlogic.gdx.graphics.Color;
@@ -12,7 +13,7 @@ public class Guards extends Enemy{
     float attackTimer=0f;
     float attackCooldown=1f;
     public Guards(float x, float y){
-        super("Guards", x, y, 16, 16, 300, 30, 70, 500, Color.BLACK, new ChaseMovement());
+        super("Guards", x, y, 16, 16, 600, 15, 55, 500, Color.BLACK, new ChaseMovement());
         this.armor=5;
         canSummon=true;
         attackRange=20f;
@@ -34,6 +35,7 @@ public class Guards extends Enemy{
         float distance=(float)Math.sqrt(dx*dx+dy*dy);
         if(distance<=attackRange&&attackTimer<=0){
             attack(player, damage);
+            AssetManager.getInstance().playSound("guard_attack");
             attackTimer=attackCooldown;
         }
     }

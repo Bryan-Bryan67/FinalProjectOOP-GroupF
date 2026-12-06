@@ -1,7 +1,7 @@
 package com.GroupF.frontend.objects.enemies;
 
 import com.GroupF.frontend.objects.GameObject;
-import com.GroupF.frontend.objects.Player;
+import com.GroupF.frontend.objects.player.Player;
 import com.GroupF.frontend.objects.drops.DropType;
 import com.GroupF.frontend.patterns.entityStrategy.EntityMovementPattern;
 import com.GroupF.frontend.systems.AssetManager;
@@ -58,7 +58,14 @@ public abstract class Enemy extends GameObject {
 
     protected void death(){
         System.out.println(name + " has been defeated");
-        AssetManager.getInstance().playSound("enemy_death");
+        String deathSound = switch (name) {
+            case "Bastion" -> "bastion_death";
+            case "Guards" -> "guard_death";
+            case "King" -> "king_death";
+            case "Slasher", "Mutated" -> "slasher_mutated_death";
+            default -> "slasher_mutated_death";
+        };
+        AssetManager.getInstance().playSound(deathSound);
         destroy();
     }
     public void attack(Player player, int damage) {

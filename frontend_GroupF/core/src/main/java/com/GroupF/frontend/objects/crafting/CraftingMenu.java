@@ -1,7 +1,7 @@
 package com.GroupF.frontend.systems.crafting;
 
-import com.GroupF.frontend.objects.items.Inventory;
 import com.GroupF.frontend.objects.player.Player;
+import com.GroupF.frontend.objects.items.Inventory;
 
 public class CraftingMenu {
     private final com.GroupF.frontend.systems.crafting.CraftingFactory factory;

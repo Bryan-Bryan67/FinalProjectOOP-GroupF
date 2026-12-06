@@ -1,6 +1,6 @@
 package com.GroupF.frontend.systems;
 
-import com.GroupF.frontend.objects.Player;
+import com.GroupF.frontend.objects.player.Player;
 import com.GroupF.frontend.objects.drops.DropPool;
 import com.GroupF.frontend.objects.enemies.Bastion;
 import com.GroupF.frontend.objects.enemies.Slasher;

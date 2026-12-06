@@ -1,4 +1,4 @@
-package com.GroupF.frontend.objects;
+package com.GroupF.frontend.objects.player;
 
 import com.GroupF.frontend.Assets;
 import com.GroupF.frontend.commands.InputHandler;
@@ -6,14 +6,17 @@ import com.GroupF.frontend.hud.MaterialType;
 import com.GroupF.frontend.hud.MaterialsCounter;
 import com.GroupF.frontend.hud.PointsCounter;
 import com.GroupF.frontend.map.GameMap;
+import com.GroupF.frontend.objects.GameObject;
 import com.GroupF.frontend.objects.drops.DropItem;
 import com.GroupF.frontend.objects.drops.DropType;
 import com.GroupF.frontend.objects.inventory.Inventory;
+import com.GroupF.frontend.objects.player.PlayerStats;
 import com.GroupF.frontend.objects.weapons.Bomb;
 import com.GroupF.frontend.objects.weapons.Weapon;
 import com.GroupF.frontend.observers.PlayerObserver;
 import com.GroupF.frontend.states.NormalState;
 import com.GroupF.frontend.states.PlayerState;
+import com.GroupF.frontend.systems.AssetManager;
 import com.GroupF.frontend.systems.BulletManager;
 import com.GroupF.frontend.world.PlayerActor;
 import com.badlogic.gdx.graphics.Color;
@@ -215,8 +218,25 @@ public class Player extends GameObject implements PlayerActor {
             float originY = y + height / 2f;
             boolean fired = weapon.attack(originX, originY, targetX, targetY, bulletManager);
             if (fired) {
+                playWeaponSound(weapon);
                 notifyAmmo();
             }
+        }
+    }
+
+    private void playWeaponSound(Weapon weapon) {
+        String soundKey = switch (weapon.getName()) {
+            case "Knife" -> "knife_swing";
+            case "Baseball Bat" -> "bat_swing";
+            case "Katana" -> "katana_swing";
+            case "Pistol" -> "pistol_fire";
+            case "AK-47" -> "ak_fire";
+            case "Shotgun" -> "shotgun_fire";
+            case "Sniper" -> "sniper_fire";
+            default -> null;
+        };
+        if (soundKey != null) {
+            AssetManager.getInstance().playSound(soundKey);
         }
     }
 
@@ -229,6 +249,7 @@ public class Player extends GameObject implements PlayerActor {
         // Q key: Useable item to instantly regenerate player's health
         if (currentHp < maxHp && inventory.useMedkit()) {
             this.currentHp = Math.min(maxHp, currentHp + 50);
+            AssetManager.getInstance().playSound("medkit_use");
             notifyHealth();
             notifyInventory();
             return true;
@@ -239,6 +260,7 @@ public class Player extends GameObject implements PlayerActor {
     public boolean equipArmorPlate() {
         if (currentArmor < maxArmor && inventory.useArmorPlate()) {
             this.currentArmor = Math.min(maxArmor, currentArmor + 50);
+            AssetManager.getInstance().playSound("armor_recharge");
             notifyArmor();
             notifyInventory();
             return true;
@@ -251,6 +273,7 @@ public class Player extends GameObject implements PlayerActor {
         if (inventory.useBomb()) {
             Bomb bomb = new Bomb(x + width / 2f, y + height / 2f, targetX, targetY);
             activeBombs.add(bomb);
+            AssetManager.getInstance().playSound("bomb_sfx");
             notifyInventory();
             return true;
         }
@@ -380,10 +403,40 @@ public class Player extends GameObject implements PlayerActor {
                 batch.draw(assets.light, cx - 30f, cy - 30f, 60f, 60f);
             }
             batch.setColor(Color.WHITE);
-            batch.draw(directionalSprites[facingIndex()], cx - 16f, cy - 16f, 32f, 32f);
+            TextureRegion sprite = weaponSprite();
+            if (sprite == null) {
+                sprite = directionalSprites[facingIndex()];
+            }
+            batch.draw(sprite, cx - 16f, cy - 16f, 32f, 32f);
         } else {
             super.render(batch);
         }
+    }
+
+    private TextureRegion weaponSprite() {
+        Weapon equipped = inventory.getEquippedWeapon();
+        String prefix;
+        if (equipped == null) {
+            prefix = "PlayerUnarmed";
+        } else {
+            prefix = switch (equipped.getName()) {
+                case "Knife" -> "PlayerKnife";
+                case "Baseball Bat" -> "PlayerBat";
+                case "Katana" -> "PlayerKatana";
+                case "Pistol" -> "PlayerPistol";
+                case "AK-47" -> "PlayerAK47";
+                case "Shotgun" -> "PlayerShotgun";
+                case "Sniper" -> "PlayerSniper";
+                default -> "PlayerUnarmed";
+            };
+        }
+        String dir = switch (facingIndex()) {
+            case 0 -> "F";
+            case 1 -> "R";
+            case 2 -> "B";
+            default -> "L";
+        };
+        return AssetManager.getInstance().getRegion(prefix + dir);
     }
 
     private int facingIndex() {

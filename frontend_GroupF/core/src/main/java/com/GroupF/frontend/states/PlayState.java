@@ -11,7 +11,7 @@ import com.GroupF.frontend.map.Barricade;
 import com.GroupF.frontend.map.BarricadeListener;
 import com.GroupF.frontend.map.Chips;
 import com.GroupF.frontend.map.GameMap;
-import com.GroupF.frontend.objects.Player;
+import com.GroupF.frontend.objects.player.Player;
 import com.GroupF.frontend.objects.bullets.Bullet;
 import com.GroupF.frontend.objects.drops.DropItem;
 import com.GroupF.frontend.objects.drops.DropPool;
@@ -242,9 +242,10 @@ public class PlayState extends GameState implements World, WaveListener, Barrica
         return player.getHitbox().overlaps(map.getCraftingBench());
     }
 
-    // TODO crafting menu goes here (Alia)
     private void openCrafting() {
-        hud.showBanner("Crafting not done yet");
+        if (leavingState) return;
+        leavingState = true;
+        states.push(new CraftingState(states, assets, player, materials));
     }
 
     private void follow(float x, float y) {
@@ -402,7 +403,15 @@ public class PlayState extends GameState implements World, WaveListener, Barrica
             float angle = MathUtils.atan2(bullet.getVy(), bullet.getVx()) * MathUtils.radiansToDegrees;
             float cx = bullet.getX() + bullet.getWidth() / 2f;
             float cy = bullet.getY() + bullet.getHeight() / 2f;
-            assets.batch.draw(sprite, cx - 8f, cy - 4f, 8f, 4f, 16f, 8f, 1f, 1f, angle);
+            if (bullet.isPlayerBullet()) {
+                assets.batch.draw(sprite, cx - 8f, cy - 4f, 8f, 4f, 16f, 8f, 1f, 1f, angle);
+            } else {
+                assets.batch.setColor(0.45f, 1f, 0.25f, 0.85f);
+                assets.batch.draw(assets.light, cx - 16f, cy - 16f, 32f, 32f);
+                assets.batch.setColor(0.65f, 1f, 0.45f, 1f);
+                assets.batch.draw(sprite, cx - 17f, cy - 9f, 17f, 9f, 34f, 18f, 1f, 1f, angle);
+                assets.batch.setColor(Color.WHITE);
+            }
         }
     }
 

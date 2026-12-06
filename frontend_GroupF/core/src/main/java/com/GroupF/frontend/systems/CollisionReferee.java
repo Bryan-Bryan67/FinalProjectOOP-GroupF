@@ -1,6 +1,6 @@
 package com.GroupF.frontend.systems;
 //mediator
-import com.GroupF.frontend.objects.Player;
+import com.GroupF.frontend.objects.player.Player;
 import com.GroupF.frontend.objects.bullets.Bullet;
 import com.GroupF.frontend.objects.drops.DropItem;
 import com.GroupF.frontend.objects.drops.DropPool;

@@ -25,10 +25,10 @@ public class WaveFactory {
     public Wave create(int number) {
         Difficulty difficulty = Difficulty.forWave(number);
         if (number == MINI_BOSS_WAVE) {
-            return new Wave(number, "Wave 5: Guards", List.of(EnemyType.GUARDS), 1f, difficulty);
+            return new Wave(number, "Wave 5: Guards", List.of(EnemyType.GUARDS, EnemyType.GUARDS), 1f, difficulty);
         }
         if (number == FINAL_WAVE) {
-            return new Wave(number, "Last wave: King", List.of(EnemyType.KING), 1f, difficulty);
+            return new Wave(number, "Last wave: King", List.of(EnemyType.KING, EnemyType.GUARDS, EnemyType.GUARDS), 1f, difficulty);
         }
         int total = 5 + 3 * number;
         int bastions = number < 2 ? 0 : Math.round(total * Math.min(0.3f, 0.06f * number));

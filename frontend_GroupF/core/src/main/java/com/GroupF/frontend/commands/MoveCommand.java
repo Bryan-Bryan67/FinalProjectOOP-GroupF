@@ -1,7 +1,7 @@
 package com.GroupF.frontend.commands;
 
 import com.GroupF.frontend.map.GameMap;
-import com.GroupF.frontend.objects.Player;
+import com.GroupF.frontend.objects.player.Player;
 import com.GroupF.frontend.systems.BulletManager;
 
 public class MoveCommand implements Command {
