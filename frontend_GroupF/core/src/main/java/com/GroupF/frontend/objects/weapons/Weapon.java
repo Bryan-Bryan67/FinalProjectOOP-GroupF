@@ -16,7 +16,7 @@ public abstract class Weapon {
     protected float cooldownTimer = 0f;
     protected int currentAmmo;
     protected int maxAmmo;
-    protected int armorPenetration; // 0 = none/weak, 1 = medium, 2 = full penetration
+    protected int armorPenetration; // 0 = none, 1 = medium, 2 = full penetration
     protected AttackStrategy strategy;
     protected boolean automatic;
 

@@ -30,7 +30,7 @@ public class DropItem extends GameObject {
         this.floatTimer = 0f;
         this.baseHeightOffset = 0f;
 
-        // Visual distinction per drop type
+        // Drop colors
         switch (dropType) {
             case METAL_PARTS:
                 this.color = Color.GRAY;

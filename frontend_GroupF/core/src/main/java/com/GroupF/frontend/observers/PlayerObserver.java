@@ -3,11 +3,7 @@ package com.GroupF.frontend.observers;
 import com.GroupF.frontend.objects.inventory.Inventory;
 import com.GroupF.frontend.objects.weapons.Weapon;
 
-/**
- * Observer Pattern:
- * Real-time event notifications for UI and HUD systems
- * (Health bar, Stamina bar, Armor bar, Ammo, Materials, etc.)
- */
+//oberserver of player status
 public interface PlayerObserver {
     void onHealthChanged(int currentHp, int maxHp);
     void onStaminaChanged(float currentStamina, float maxStamina);
