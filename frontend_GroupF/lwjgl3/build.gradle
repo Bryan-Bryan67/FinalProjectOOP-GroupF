@@ -31,6 +31,7 @@ if (JavaVersion.current().isJava9Compatible()) {
 dependencies {
   implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
   implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+  implementation "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop"
   implementation project(':core')
 
   if(enableGraalNative == 'true') {
@@ -178,4 +179,20 @@ startScripts.classpath = project.tasks.jar.outputs.files
 
 if(enableGraalNative == 'true') {
   apply from: file("nativeimage.gradle")
+}
+
+// windows build for itch.io: gradlew lwjgl3:packageExe -> lwjgl3/build/exe/MargUndead/MargUndead.exe
+// uses jpackage from the jdk 17 gradle runs on, so it doesnt download anything. Zip the MargUndead folder and upload that
+tasks.register('packageExe', Exec) {
+  dependsOn 'jar'
+  def out = layout.buildDirectory.dir('exe').get().asFile
+  doFirst { delete out }
+  def jpackage = new File(System.getProperty('java.home'), 'bin/jpackage' + (os.contains('win') ? '.exe' : '')).path
+  commandLine jpackage, '--type', 'app-image', '--name', 'MargUndead',
+    '--input', layout.buildDirectory.dir('libs').get().asFile.path,
+    '--main-jar', "${appName}-${projectVersion}.jar",
+    '--main-class', mainClassName,
+    '--icon', file('icons/logo.ico').path,
+    '--app-version', projectVersion, '--vendor', 'Group F',
+    '--dest', out.path
 }

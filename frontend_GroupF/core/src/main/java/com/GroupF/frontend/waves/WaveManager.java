@@ -8,14 +8,18 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-// handles the waves, the breaks and extraction
+// handles the waves, the breaks and the bus escape at the end
 public class WaveManager {
-    public enum Phase { FIGHTING, INTERMISSION, EXTRACTION, EXTRACTED }
+    // EXTRACTION = go start the bus, STARTING_BUS = engine warming up, survive it
+    public enum Phase { FIGHTING, INTERMISSION, EXTRACTION, STARTING_BUS, EXTRACTED }
 
     public static final float INTERMISSION_SECONDS = 10f;
-    public static final float EXTRACTION_SECONDS = 3f;
+    public static final float START_HOLD_SECONDS = 2f;
+    public static final float WARMUP_SECONDS = 20f;
     private static final int MAX_ALIVE = 25;
-    private static final float MIN_SPAWN_DISTANCE = 350f;
+    static final float MIN_SPAWN_DISTANCE = 350f;
+    // the map is big, spawning too far means waiting ages for them to walk over
+    static final float MAX_SPAWN_DISTANCE = 1100f;
 
     private final WaveFactory waveFactory;
     private final EnemyFactory enemyFactory;
@@ -33,7 +37,11 @@ public class WaveManager {
     private int spawned;
     private float spawnTimer;
     private float intermissionTimer;
-    private float extractionTimer;
+    private float holdTimer;
+    private float busTimer;
+    private boolean interactHeld;
+    private Wave escape;
+    private int escapeIndex;
 
     public WaveManager(WaveFactory waveFactory, EnemyFactory enemyFactory, List<Vector2> spawnPoints,
                        Rectangle extractionZone, Random random) {
@@ -46,6 +54,11 @@ public class WaveManager {
 
     public void addListener(WaveListener listener) {
         listeners.add(listener);
+    }
+
+    // set every frame before update, true while the interact key is held
+    public void setInteractHeld(boolean held) {
+        interactHeld = held;
     }
 
     // wave 1 starts right away so add listeners first
@@ -66,6 +79,7 @@ public class WaveManager {
                 if (intermissionTimer <= 0f) startWave(wave.getNumber() + 1);
                 break;
             case EXTRACTION: updateExtraction(delta); break;
+            case STARTING_BUS: updateBus(delta); break;
             default: break;
         }
     }
@@ -83,13 +97,36 @@ public class WaveManager {
         }
     }
 
+    // hold interact at the bus door to start it, letting go resets it
     private void updateExtraction(float delta) {
-        // resets if u leave the zone
-        extractionTimer = extractionZone.contains(playerCenter) ? extractionTimer + delta : 0f;
-        if (extractionTimer >= EXTRACTION_SECONDS) {
+        holdTimer = atDoor() && interactHeld ? holdTimer + delta : 0f;
+        if (holdTimer >= START_HOLD_SECONDS) {
+            phase = Phase.STARTING_BUS;
+            busTimer = WARMUP_SECONDS;
+            escape = waveFactory.createEscape();
+            spawnTimer = 0f;
+            for (WaveListener l : listeners) l.onBusStarted();
+        }
+    }
+
+    // zombies keep coming until the engine is ready, then u have to be at the door
+    private void updateBus(float delta) {
+        busTimer = Math.max(0f, busTimer - delta);
+        spawnTimer -= delta;
+        if (spawnTimer <= 0f && enemies.size() < MAX_ALIVE) {
+            Vector2 point = pickSpawnPoint();
+            EnemyType type = escape.getEnemies().get(escapeIndex++ % escape.getEnemies().size());
+            enemies.add(enemyFactory.create(type, point.x, point.y, escape.getDifficulty()));
+            spawnTimer = escape.getSpawnInterval();
+        }
+        if (busTimer <= 0f && atDoor()) {
             phase = Phase.EXTRACTED;
             for (WaveListener l : listeners) l.onExtracted();
         }
+    }
+
+    private boolean atDoor() {
+        return extractionZone.contains(playerCenter);
     }
 
     private void startWave(int number) {
@@ -119,12 +156,18 @@ public class WaveManager {
     }
 
     private Vector2 pickSpawnPoint() {
-        List<Vector2> far = new ArrayList<>();
+        List<Vector2> inRange = new ArrayList<>();
+        Vector2 closest = null;
         for (Vector2 point : spawnPoints) {
-            if (point.dst(playerCenter) >= MIN_SPAWN_DISTANCE) far.add(point);
+            float distance = point.dst(playerCenter);
+            if (distance < MIN_SPAWN_DISTANCE) continue;
+            if (distance <= MAX_SPAWN_DISTANCE) inRange.add(point);
+            if (closest == null || distance < closest.dst(playerCenter)) closest = point;
         }
-        List<Vector2> choices = far.isEmpty() ? spawnPoints : far;
-        return choices.get(random.nextInt(choices.size()));
+        if (!inRange.isEmpty()) return inRange.get(random.nextInt(inRange.size()));
+        // nothing in range, use the nearest one thats not too close
+        if (closest != null) return closest;
+        return spawnPoints.get(random.nextInt(spawnPoints.size()));
     }
 
     public List<WaveEnemy> getEnemies() { return readOnlyEnemies; }
@@ -132,5 +175,14 @@ public class WaveManager {
     public Phase getPhase() { return phase; }
     public int getRemaining() { return wave.getEnemies().size() - spawned + enemies.size(); }
     public float getIntermissionLeft() { return Math.max(0f, intermissionTimer); }
-    public float getExtractionProgress() { return Math.min(1f, extractionTimer / EXTRACTION_SECONDS); }
+    // how full the bar is: holding to start, then the engine warming up
+    public float getExtractionProgress() {
+        if (phase == Phase.EXTRACTION) return Math.min(1f, holdTimer / START_HOLD_SECONDS);
+        if (phase == Phase.STARTING_BUS) return 1f - busTimer / WARMUP_SECONDS;
+        return phase == Phase.EXTRACTED ? 1f : 0f;
+    }
+
+    public float getBusTimeLeft() { return busTimer; }
+    public boolean isBusReady() { return phase == Phase.STARTING_BUS && busTimer <= 0f; }
+    public Rectangle getBusDoor() { return extractionZone; }
 }

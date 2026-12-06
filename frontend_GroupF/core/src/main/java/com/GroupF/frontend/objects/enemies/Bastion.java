@@ -1,6 +1,7 @@
 package com.GroupF.frontend.objects.enemies;
 
 import com.GroupF.frontend.objects.Player;
+import com.GroupF.frontend.patterns.entityStrategy.ChaseMovement;
 import com.badlogic.gdx.graphics.Color;
 
 public class Bastion extends Enemy{

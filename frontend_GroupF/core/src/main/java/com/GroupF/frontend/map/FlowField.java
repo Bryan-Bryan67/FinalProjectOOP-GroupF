@@ -4,53 +4,66 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
 import java.util.Arrays;
+import java.util.PriorityQueue;
 
-// BFS from the player tile, so zombies can walk around buildings
-// only redone when the player moves to another tile
+// shortest path from the player tile to every tile, so zombies can walk around buildings
+// tiles have costs now (barricades), so its dijkstra instead of a plain BFS
+// only redone when the player moves to another tile or a barricade changes
 class FlowField {
     private static final int[][] NEIGHBOURS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
     private static final int UNREACHABLE = Integer.MAX_VALUE;
 
-    private final GameMap map;
+    private final TileGrid map;
     private final int[] distance;
-    private final int[] queue;
+    private final PriorityQueue<long[]> queue = new PriorityQueue<>((a, b) -> Long.compare(a[0], b[0]));
     private final Vector2 target = new Vector2();
     private int targetX = -1;
     private int targetY = -1;
+    private boolean dirty;
 
-    FlowField(GameMap map) {
+    FlowField(TileGrid map) {
         this.map = map;
         distance = new int[map.getColumns() * map.getRows()];
-        queue = new int[distance.length];
+    }
+
+    // call when a barricade breaks or gets rebuilt
+    void invalidate() {
+        dirty = true;
     }
 
     void update(Rectangle player) {
         player.getCenter(target);
         int x = map.tileAt(target.x);
         int y = map.tileAt(target.y);
-        if (x == targetX && y == targetY) return;
+        if (x == targetX && y == targetY && !dirty) return;
         targetX = x;
         targetY = y;
+        dirty = false;
         rebuild();
     }
 
     private void rebuild() {
         Arrays.fill(distance, UNREACHABLE);
-        int head = 0;
-        int tail = 0;
+        queue.clear();
+        if (targetX < 0 || targetY < 0 || targetX >= map.getColumns() || targetY >= map.getRows()) return;
         int start = index(targetX, targetY);
         distance[start] = 0;
-        queue[tail++] = start;
-        while (head < tail) {
-            int current = queue[head++];
+        queue.add(new long[]{0, start});
+        while (!queue.isEmpty()) {
+            long[] next = queue.poll();
+            int current = (int) next[1];
+            if (next[0] > distance[current]) continue;
             int cx = current % map.getColumns();
             int cy = current / map.getColumns();
             for (int[] n : NEIGHBOURS) {
                 int nx = cx + n[0];
                 int ny = cy + n[1];
-                if (map.isSolidTile(nx, ny) || distance[index(nx, ny)] != UNREACHABLE) continue;
-                distance[index(nx, ny)] = distance[current] + 1;
-                queue[tail++] = index(nx, ny);
+                int cost = map.pathCost(nx, ny);
+                if (cost < 0) continue;
+                int through = distance[current] + cost;
+                if (through >= distance[index(nx, ny)]) continue;
+                distance[index(nx, ny)] = through;
+                queue.add(new long[]{through, index(nx, ny)});
             }
         }
     }
@@ -65,11 +78,11 @@ class FlowField {
         float goalX = target.x;
         float goalY = target.y;
         if (Math.abs(x - targetX) + Math.abs(y - targetY) > 1) {
-            int best = map.isSolidTile(x, y) ? UNREACHABLE : distance[index(x, y)];
+            int best = map.pathCost(x, y) < 0 ? UNREACHABLE : distance[index(x, y)];
             for (int[] n : NEIGHBOURS) {
                 int nx = x + n[0];
                 int ny = y + n[1];
-                if (map.isSolidTile(nx, ny) || distance[index(nx, ny)] >= best) continue;
+                if (map.pathCost(nx, ny) < 0 || distance[index(nx, ny)] >= best) continue;
                 best = distance[index(nx, ny)];
                 goalX = (nx + 0.5f) * map.getTileSize();
                 goalY = (ny + 0.5f) * map.getTileSize();
