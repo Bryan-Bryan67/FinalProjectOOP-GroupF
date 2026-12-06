@@ -23,9 +23,8 @@ public final class DisplayApplier {
         Graphics graphics = Gdx.graphics;
         Graphics.DisplayMode monitor = monitor();
         if (monitor == null) {
-            // no monitor reported, fullscreen and borderless cant work so just resize the window
-            Gdx.app.error("Display", "no monitor found, only changing the window size");
-            graphics.setWindowedMode(settings.getWidth(), settings.getHeight());
+            // no monitor reported, libgdx crashes on any window size change then, so leave the window alone
+            Gdx.app.error("Display", "no monitor found, keeping the window as it is");
             graphics.setVSync(settings.isVsync());
             graphics.setForegroundFPS(settings.getFpsLimit());
             return;
