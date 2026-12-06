@@ -10,7 +10,6 @@ import com.GroupF.frontend.objects.GameObject;
 import com.GroupF.frontend.objects.drops.DropItem;
 import com.GroupF.frontend.objects.drops.DropType;
 import com.GroupF.frontend.objects.inventory.Inventory;
-import com.GroupF.frontend.objects.player.PlayerStats;
 import com.GroupF.frontend.objects.weapons.Bomb;
 import com.GroupF.frontend.objects.weapons.Weapon;
 import com.GroupF.frontend.observers.PlayerObserver;
@@ -49,7 +48,6 @@ public class Player extends GameObject implements PlayerActor {
     // State Pattern
     private PlayerState currentState;
 
-    public PlayerStats stats = new PlayerStats();
     // Inventory & Equipment
     private final Inventory inventory;
 

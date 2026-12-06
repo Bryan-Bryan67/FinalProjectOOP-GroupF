@@ -129,11 +129,18 @@ public class PlayState extends GameState implements World, WaveListener, Barrica
         states.push(new PauseState(states, assets));
     }
 
+    private void openInventory() {
+        if (leavingState) return;
+        leavingState = true;
+        states.push(new InventoryState(states, assets, player));
+    }
+
     @Override
     public void update(float delta) {
         leavingState = false;
         assets.useCrosshair(true);
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) pause();
+        if (Gdx.input.isKeyJustPressed(Input.Keys.I)) openInventory();
         input.update();
         if (leavingState) return;
         bus.update(delta);
