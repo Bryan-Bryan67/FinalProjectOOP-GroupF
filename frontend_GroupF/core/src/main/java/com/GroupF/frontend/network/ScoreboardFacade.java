@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 public class ScoreboardFacade {
-    private static final String BASE_URL = "http://localhost:8080/api";
+    private static final String BASE_URL = "https://finalprojectoop-groupf-production.up.railway.app/api";
     private static final int TIMEOUT_MS = 3000;
     private static final ScoreboardFacade INSTANCE = new ScoreboardFacade();
 
