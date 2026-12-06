@@ -1,5 +1,6 @@
 package com.GroupF.frontend;
 
+import com.GroupF.frontend.settings.DisplayApplier;
 import com.GroupF.frontend.states.GameStateManager;
 import com.GroupF.frontend.states.MainMenuState;
 import com.GroupF.frontend.systems.AssetManager;
@@ -13,9 +14,14 @@ public class Main extends ApplicationAdapter {
 
     @Override
     public void create() {
+        // these lines show in the Run window, if it crashes on launch the last one says where
+        Gdx.app.log("Startup", "loading assets");
         assets = new Assets();
         AssetManager.getInstance().init();
+        Gdx.app.log("Startup", "window settings");
+        DisplayApplier.applyAtStartup(assets.graphics);
         states = new GameStateManager();
+        Gdx.app.log("Startup", "opening main menu");
         states.set(new MainMenuState(states, assets));
     }
 

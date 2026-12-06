@@ -9,4 +9,7 @@ public interface WaveListener {
     void onExtractionOpened();
 
     void onExtracted();
+
+    // the bus engine got started, now survive the warm up
+    default void onBusStarted() { }
 }

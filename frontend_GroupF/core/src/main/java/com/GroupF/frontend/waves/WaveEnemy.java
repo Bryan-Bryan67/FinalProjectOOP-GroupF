@@ -12,6 +12,16 @@ public interface WaveEnemy extends Drawable {
 
     void update(float delta, World world);
 
+    // true if this hit killed it
+    default boolean takeDamage(int damage) {
+        return false;
+    }
+
+    // points for killing it
+    default int getScoreValue() {
+        return 100;
+    }
+
     @Override
     default float getDepth() {
         return getHitbox().y;

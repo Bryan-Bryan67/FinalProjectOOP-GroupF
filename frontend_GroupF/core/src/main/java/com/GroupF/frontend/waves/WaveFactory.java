@@ -16,6 +16,12 @@ public class WaveFactory {
         this.random = random;
     }
 
+    // zombies that keep coming while the bus warms up
+    public Wave createEscape() {
+        return new Wave(FINAL_WAVE, "Escape", List.of(EnemyType.SLASHER, EnemyType.SLASHER, EnemyType.MUTATED,
+            EnemyType.SLASHER, EnemyType.BASTION), 1.1f, Difficulty.forWave(FINAL_WAVE));
+    }
+
     public Wave create(int number) {
         Difficulty difficulty = Difficulty.forWave(number);
         if (number == MINI_BOSS_WAVE) {

@@ -10,9 +10,25 @@ import com.GroupF.frontend.objects.weapons.strategies.MeleeSwingStrategy;
 import com.GroupF.frontend.waves.WaveEnemy;
 import com.badlogic.gdx.math.Rectangle;
 
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.Collections;
 
 public class CollisionReferee {
+    // a melee swing or a bomb only hits each enemy once
+    private final Set<WaveEnemy> hitThisSwing = Collections.newSetFromMap(new IdentityHashMap<>());
+    private final Set<Bomb> bombsDone = Collections.newSetFromMap(new IdentityHashMap<>());
+    private final DropRoller drops = new DropRoller();
+
+    private void kill(Player player, WaveEnemy enemy, DropPool dropPool) {
+        player.addScore(enemy.getScoreValue());
+        if (dropPool != null) {
+            Rectangle box = enemy.getHitbox();
+            drops.roll(dropPool, box.x + box.width / 2f, box.y + box.height / 2f);
+        }
+    }
 
     public void resolveCollisions(Player player, List<WaveEnemy> enemies, BulletManager bulletManager, DropPool dropPool) {
         if (player == null) return;
@@ -35,6 +51,7 @@ public class CollisionReferee {
                     for (WaveEnemy enemy : enemies) {
                         if (!enemy.isAlive()) continue;
                         if (bullet.getHitbox().overlaps(enemy.getHitbox())) {
+                            if (enemy.takeDamage(bullet.getDamage())) kill(player, enemy, dropPool);
                             bullet.onHitEnemy();
                             if (bullet.isDestroyed()) break;
                         }
@@ -49,6 +66,9 @@ public class CollisionReferee {
         }
 
         Weapon equipped = player.getInventory().getEquippedWeapon();
+        boolean swinging = equipped != null && equipped.getType() == Weapon.WeaponType.MELEE
+            && equipped.getStrategy() instanceof MeleeSwingStrategy m && m.isSwinging();
+        if (!swinging) hitThisSwing.clear();
         if (equipped != null && equipped.getType() == Weapon.WeaponType.MELEE) {
             if (equipped.getStrategy() instanceof MeleeSwingStrategy melee && melee.isSwinging()) {
                 float px = player.getX() + player.getWidth() / 2f;
@@ -62,15 +82,16 @@ public class CollisionReferee {
                     float ey = eb.y + eb.height / 2f;
                     float dist = (float) Math.hypot(ex - px, ey - py);
 
-                    if (dist <= range) {
-                        // Hit registered within melee range
+                    if (dist <= range && hitThisSwing.add(enemy)) {
+                        if (enemy.takeDamage(equipped.getDamage())) kill(player, enemy, dropPool);
                     }
                 }
             }
         }
 
+        bombsDone.retainAll(player.getActiveBombs());
         for (Bomb bomb : player.getActiveBombs()) {
-            if (bomb.isActive() && bomb.isExploded()) {
+            if (bomb.isExploded() && bombsDone.add(bomb)) {
                 float bx = bomb.getX();
                 float by = bomb.getY();
                 float radius = bomb.getBlastRadius();
@@ -83,7 +104,7 @@ public class CollisionReferee {
                     float dist = (float) Math.hypot(ex - bx, ey - by);
 
                     if (dist <= radius) {
-                        // Hit registered within bomb blast radius
+                        if (enemy.takeDamage(bomb.getBlastDamage())) kill(player, enemy, dropPool);
                     }
                 }
             }

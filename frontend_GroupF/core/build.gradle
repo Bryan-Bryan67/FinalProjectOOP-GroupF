@@ -3,19 +3,17 @@ eclipse.project.name = appName + '-core'
 
 dependencies {
   api "com.badlogicgames.gdx:gdx:$gdxVersion"
+  // for the font options (ttf -> bitmap font)
+  api "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
+
+  testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+  testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
   if(enableGraalNative == 'true') {
     implementation "io.github.berstanio:gdx-svmhelper-annotations:$graalHelperVersion"
   }
 }
 
-// skips the unfinished classes: gradlew lwjgl3:run -PskipWip (or js make an empty .skipwip file)
-// delete this once main compiles
-if (project.hasProperty('skipWip') || rootProject.file('.skipwip').exists()) {
-  sourceSets.main.java.exclude 'com/GroupF/frontend/objects/**',
-    'com/GroupF/frontend/systems/BulletManager.java', 'com/GroupF/frontend/systems/CollisionReferee.java',
-    'com/GroupF/frontend/commands/**', 'com/GroupF/frontend/observers/**', 'com/GroupF/frontend/ui/**',
-    'com/GroupF/frontend/patterns/**',
-    'com/GroupF/frontend/states/PlayerState.java', 'com/GroupF/frontend/states/NormalState.java',
-    'com/GroupF/frontend/states/SprintingState.java'
+test {
+  useJUnitPlatform()
 }

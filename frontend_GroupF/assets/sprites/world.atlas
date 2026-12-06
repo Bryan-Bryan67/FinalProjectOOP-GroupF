@@ -1,163 +1,249 @@
 world.png
-size: 512, 1024
+size: 1024, 1024
 format: RGBA8888
 filter: Nearest, Nearest
 repeat: none
+canopy
+  bounds: 0, 0, 48, 272
+place1
+  bounds: 50, 0, 192, 196
+place2
+  bounds: 244, 0, 240, 196
+train
+  bounds: 486, 0, 32, 180
+place3
+  bounds: 520, 0, 176, 164
 building11
-  bounds: 0, 0, 144, 148
+  bounds: 698, 0, 144, 148
 building1
-  bounds: 146, 0, 144, 132
+  bounds: 844, 0, 144, 132
 building2
-  bounds: 292, 0, 144, 132
+  bounds: 0, 274, 144, 132
 building5
-  bounds: 0, 150, 144, 132
+  bounds: 146, 274, 144, 132
 building6
-  bounds: 146, 150, 144, 132
+  bounds: 292, 274, 144, 132
 building7
-  bounds: 292, 150, 144, 132
+  bounds: 438, 274, 144, 132
 building8
-  bounds: 0, 284, 144, 132
+  bounds: 584, 274, 144, 132
 building9
-  bounds: 146, 284, 64, 132
+  bounds: 730, 274, 64, 132
 building10
-  bounds: 212, 284, 64, 132
+  bounds: 796, 274, 64, 132
 building12
-  bounds: 278, 284, 64, 132
+  bounds: 862, 274, 64, 132
 building13
-  bounds: 344, 284, 64, 132
+  bounds: 928, 274, 64, 132
 building14
-  bounds: 0, 418, 144, 132
+  bounds: 0, 408, 144, 132
 building3
-  bounds: 146, 418, 64, 116
+  bounds: 146, 408, 64, 116
 building4
-  bounds: 212, 418, 64, 116
+  bounds: 212, 408, 64, 116
+place4
+  bounds: 278, 408, 224, 116
+place5
+  bounds: 504, 408, 64, 116
+place6
+  bounds: 570, 408, 64, 116
+place7
+  bounds: 636, 408, 64, 116
+place8
+  bounds: 702, 408, 64, 116
+place9
+  bounds: 768, 408, 64, 116
+place10
+  bounds: 834, 408, 64, 116
+place11
+  bounds: 900, 408, 64, 116
+place12
+  bounds: 0, 542, 64, 116
+place13
+  bounds: 66, 542, 64, 116
+bus
+  bounds: 132, 542, 36, 98
+gate_up
+  bounds: 170, 542, 12, 84
+truck
+  bounds: 184, 542, 36, 80
+flagpole
+  bounds: 222, 542, 26, 70
 pole
-  bounds: 278, 418, 32, 64
+  bounds: 250, 542, 32, 64
+shelter
+  bounds: 284, 542, 160, 62
 lamp
-  bounds: 312, 418, 48, 60
+  bounds: 446, 542, 48, 60
 lamp_left
-  bounds: 362, 418, 48, 60
+  bounds: 496, 542, 48, 60
 lamp_right
-  bounds: 412, 418, 48, 60
+  bounds: 546, 542, 48, 60
+gerbang
+  bounds: 596, 542, 96, 60
+lamp_broken
+  bounds: 694, 542, 48, 60
+skybridge
+  bounds: 744, 542, 256, 56
 bridge
-  bounds: 0, 552, 256, 50
+  bounds: 0, 660, 256, 50
 ronda
-  bounds: 258, 552, 38, 48
+  bounds: 258, 660, 38, 48
 tree1
-  bounds: 298, 552, 36, 46
+  bounds: 298, 660, 36, 46
 tree2
-  bounds: 336, 552, 36, 46
+  bounds: 336, 660, 36, 46
 halte
-  bounds: 374, 552, 64, 46
-cart
-  bounds: 440, 552, 34, 40
-pillar
-  bounds: 476, 552, 16, 40
-car_red
-  bounds: 0, 604, 20, 38
-car_white
-  bounds: 22, 604, 20, 38
-car_black
-  bounds: 44, 604, 20, 38
+  bounds: 374, 660, 64, 46
 angkot
-  bounds: 66, 604, 20, 38
-fridge
-  bounds: 88, 604, 18, 38
-wardrobe
-  bounds: 108, 604, 20, 36
+  bounds: 440, 660, 20, 44
+car_pickup
+  bounds: 462, 660, 20, 44
+gate_pillar
+  bounds: 484, 660, 16, 44
+escalator
+  bounds: 502, 660, 32, 44
+car_red
+  bounds: 536, 660, 20, 42
+car_white
+  bounds: 558, 660, 20, 42
+car_black
+  bounds: 580, 660, 20, 42
+car_silver
+  bounds: 602, 660, 20, 42
+cart
+  bounds: 624, 660, 34, 40
+pillar
+  bounds: 660, 660, 16, 40
 tent
-  bounds: 130, 604, 36, 34
+  bounds: 678, 660, 40, 40
+fridge
+  bounds: 720, 660, 18, 38
+wardrobe
+  bounds: 740, 660, 20, 36
+booth
+  bounds: 762, 660, 32, 36
+lapak1
+  bounds: 796, 660, 34, 34
+lapak2
+  bounds: 832, 660, 34, 34
 swing
-  bounds: 168, 604, 32, 32
+  bounds: 868, 660, 32, 32
 bed
-  bounds: 202, 604, 18, 32
+  bounds: 902, 660, 18, 32
 in_wallback
-  bounds: 222, 604, 16, 30
+  bounds: 922, 660, 16, 30
 shelf1
-  bounds: 240, 604, 16, 30
+  bounds: 940, 660, 16, 30
 shelf2
-  bounds: 258, 604, 16, 30
+  bounds: 958, 660, 16, 30
 jemuran
-  bounds: 276, 604, 48, 30
+  bounds: 0, 712, 48, 30
 wall
-  bounds: 326, 604, 16, 28
+  bounds: 50, 712, 16, 28
 bench
-  bounds: 344, 604, 34, 28
+  bounds: 68, 712, 34, 28
 copier
-  bounds: 380, 604, 20, 28
+  bounds: 104, 712, 20, 28
 washer
-  bounds: 402, 604, 18, 28
-motor
-  bounds: 422, 604, 14, 26
+  bounds: 126, 712, 18, 28
+kiosk
+  bounds: 146, 712, 32, 28
 etalase
-  bounds: 438, 604, 32, 26
+  bounds: 180, 712, 32, 26
 table
-  bounds: 472, 604, 30, 26
+  bounds: 214, 712, 30, 26
 tv
-  bounds: 0, 644, 24, 26
+  bounds: 246, 712, 24, 26
+fence_v
+  bounds: 272, 712, 16, 26
+fence_h
+  bounds: 290, 712, 16, 26
 bush1
-  bounds: 26, 644, 32, 24
+  bounds: 308, 712, 32, 24
 bush2
-  bounds: 60, 644, 32, 24
+  bounds: 342, 712, 32, 24
 crate
-  bounds: 94, 644, 18, 24
+  bounds: 376, 712, 18, 24
+barricade_posts
+  bounds: 396, 712, 16, 24
+plant
+  bounds: 414, 712, 16, 24
 barrel
-  bounds: 114, 644, 14, 22
+  bounds: 432, 712, 14, 22
 counter
-  bounds: 130, 644, 32, 22
+  bounds: 448, 712, 32, 22
 tyres
-  bounds: 164, 644, 18, 22
+  bounds: 482, 712, 18, 22
+sandbag
+  bounds: 502, 712, 32, 22
+gates
+  bounds: 536, 712, 32, 22
 barrier
-  bounds: 184, 644, 32, 20
+  bounds: 570, 712, 32, 20
 sack
-  bounds: 218, 644, 20, 20
+  bounds: 604, 712, 20, 20
 campfire
-  bounds: 240, 644, 16, 20
+  bounds: 626, 712, 16, 20
+barricade_frame
+  bounds: 644, 712, 16, 20
 trash
-  bounds: 258, 644, 20, 18
+  bounds: 662, 712, 20, 18
+motor
+  bounds: 684, 712, 28, 18
+motor2
+  bounds: 714, 712, 28, 18
 gas
-  bounds: 280, 644, 20, 18
+  bounds: 744, 712, 20, 18
+seat
+  bounds: 766, 712, 32, 18
 zombie
-  bounds: 302, 644, 16, 16
+  bounds: 800, 712, 16, 16
 in_wall
-  bounds: 320, 644, 16, 16
+  bounds: 818, 712, 16, 16
 sign_tin
-  bounds: 338, 644, 16, 16
+  bounds: 836, 712, 16, 16
   split: 4, 4, 4, 4
 sign_light
-  bounds: 356, 644, 16, 16
+  bounds: 854, 712, 16, 16
   split: 4, 4, 4, 4
 sign_cloth
-  bounds: 374, 644, 16, 16
+  bounds: 872, 712, 16, 16
   split: 4, 4, 4, 4
 sign_wood
-  bounds: 392, 644, 16, 16
+  bounds: 890, 712, 16, 16
   split: 4, 4, 4, 4
 shade_side
-  bounds: 410, 644, 12, 16
+  bounds: 908, 712, 12, 16
 shade_flat
-  bounds: 424, 644, 16, 16
+  bounds: 922, 712, 16, 16
 exit_mark
-  bounds: 442, 644, 16, 16
+  bounds: 940, 712, 16, 16
 cat
-  bounds: 460, 644, 14, 14
+  bounds: 958, 712, 14, 14
 shadow
-  bounds: 476, 644, 24, 12
+  bounds: 974, 712, 24, 12
 note_strip
-  bounds: 0, 672, 12, 12
+  bounds: 1000, 712, 12, 12
   split: 3, 3, 3, 3
 note_paper
-  bounds: 14, 672, 12, 12
+  bounds: 0, 744, 12, 12
   split: 3, 3, 3, 3
 note_hang
-  bounds: 28, 672, 12, 12
+  bounds: 14, 744, 12, 12
   split: 4, 4, 5, 3
 note_box
-  bounds: 42, 672, 12, 12
+  bounds: 28, 744, 12, 12
   split: 3, 3, 3, 3
+plank
+  bounds: 42, 744, 18, 6
+plank_cracked
+  bounds: 62, 744, 18, 6
 white
-  bounds: 56, 672, 4, 4
+  bounds: 82, 744, 4, 4
 bar_back
-  bounds: 62, 672, 20, 4
+  bounds: 88, 744, 20, 4
 bar_red
-  bounds: 84, 672, 20, 4
+  bounds: 110, 744, 20, 4
+chip
+  bounds: 132, 744, 3, 2

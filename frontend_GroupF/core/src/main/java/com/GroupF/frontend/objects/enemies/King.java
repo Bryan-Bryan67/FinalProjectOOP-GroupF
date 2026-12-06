@@ -32,13 +32,13 @@ public class King extends Enemy{
         float dx=targetX-originX;
         float dy=targetY-originY;
         float distance=(float)Math.sqrt(dx*dx+dy*dy);
-        if(distance<=attackRange&&attackCooldown<=0){
+        if(distance<=attackRange&&attackTimer<=0){
             attack(player, damage);
             attackTimer=attackCooldown;
         }
     }
     public void summonMutated(World world, float delta){
-        if(!isAlive() || world!=null || !canSummon){
+        if(!isAlive() || world==null || !canSummon){
             return;
         }
         summonTimer-=delta;

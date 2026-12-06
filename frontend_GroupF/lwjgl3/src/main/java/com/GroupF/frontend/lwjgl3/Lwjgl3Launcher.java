@@ -23,7 +23,16 @@ public class Lwjgl3Launcher {
         configuration.useVsync(true);
         //// Limits FPS to the refresh rate of the currently active monitor, plus 1 to try to match fractional
         //// refresh rates. The Vsync setting above should limit the actual FPS to match the monitor.
-        configuration.setForegroundFPS(Lwjgl3ApplicationConfiguration.getDisplayMode().refreshRate + 1);
+        // getDisplayMode crashes if windows reports no monitor (screen off, some remote desktops), so fall back to 60
+        int refreshRate = 60;
+        try {
+            refreshRate = Lwjgl3ApplicationConfiguration.getDisplayMode().refreshRate;
+        } catch (RuntimeException e) {
+            // libgdx centers the window using the monitor, which also crashes, so give it a spot instead
+            System.err.println("Couldnt read the monitor, using 60 fps and a fixed window spot");
+            configuration.setWindowPosition(120, 80);
+        }
+        configuration.setForegroundFPS(refreshRate + 1);
         //// If you remove the above line and set Vsync to false, you can get unlimited FPS, which can be
         //// useful for testing performance, but can also be very stressful to some hardware.
         //// You may also need to configure GPU drivers to fully disable Vsync; this can cause screen tearing.
