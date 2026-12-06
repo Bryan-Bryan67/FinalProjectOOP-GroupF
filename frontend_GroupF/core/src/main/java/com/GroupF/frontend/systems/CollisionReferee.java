@@ -30,14 +30,19 @@ public class CollisionReferee {
 
         if (bulletManager != null) {
             for (Bullet bullet : bulletManager.getActiveBullets()) {
-                if (!bullet.isActive() || !bullet.isPlayerBullet()) continue;
-
-                for (WaveEnemy enemy : enemies) {
-                    if (!enemy.isAlive()) continue;
-
-                    if (bullet.getHitbox().overlaps(enemy.getHitbox())) {
-                        bullet.onHitEnemy();
-                        if (bullet.isDestroyed()) break;
+            if (!bullet.isActive()) continue;
+                if (bullet.isPlayerBullet()) {
+                    for (WaveEnemy enemy : enemies) {
+                        if (!enemy.isAlive()) continue;
+                        if (bullet.getHitbox().overlaps(enemy.getHitbox())) {
+                            bullet.onHitEnemy();
+                            if (bullet.isDestroyed()) break;
+                        }
+                    }
+                }else {
+                    if (bullet.getHitbox().overlaps(player.getHitbox())) {
+                        player.takeDamage(bullet.getDamage());
+                        bullet.destroy();
                     }
                 }
             }

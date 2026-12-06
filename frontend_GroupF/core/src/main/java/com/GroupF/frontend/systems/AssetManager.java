@@ -112,9 +112,179 @@ public class AssetManager {
         return animationMap.get(key);
     }
 
-    //fill this in later to assign sprite keys to things
     public void init() {
+        //Player unarmed
+        //NOTE:F means FRONT, R means RIGHT, B means Back, L means LEFT
+        registerRegionFromSheet("PlayerUnarmedF","PlayerWeapons1.png", 16,16, 0, 4);
+        registerRegionFromSheet("PlayerUnarmedR","PlayerWeapons1.png", 16,16, 0, 5);
+        registerRegionFromSheet("PlayerUnarmedB","PlayerWeapons1.png", 16,16, 0, 6);
+        registerRegionFromSheet("PlayerUnarmedL","PlayerWeapons1.png", 16,16, 0, 7);
 
+        //Player knife
+        //NOTE:F means FRONT, R means RIGHT, B means Back, L means LEFT
+        registerRegionFromSheet("PlayerKnifeF","PlayerWeapons1.png", 16,16, 2, 4);
+        registerRegionFromSheet("PlayerKnifeR","PlayerWeapons1.png", 16,16, 2, 5);
+        registerRegionFromSheet("PlayerKnifeB","PlayerWeapons1.png", 16,16, 2, 6);
+        registerRegionFromSheet("PlayerKnifeL","PlayerWeapons1.png", 16,16, 2, 7);
+
+        //Player Bat
+        //NOTE:F means FRONT, R means RIGHT, B means Back, L means LEFT
+        registerRegionFromSheet("PlayerBatF","PlayerWeapons1.png", 16,16, 3, 4);
+        registerRegionFromSheet("PlayerBatR","PlayerWeapons1.png", 16,16, 3, 5);
+        registerRegionFromSheet("PlayerBatB","PlayerWeapons1.png", 16,16, 3, 6);
+        registerRegionFromSheet("PlayerBatL","PlayerWeapons1.png", 16,16, 3, 7);
+
+        //Player Katana
+        //NOTE:F means FRONT, R means RIGHT, B means Back, L means LEFT
+        registerRegionFromSheet("PlayerKatanaF","PlayerWeapons1.png", 16,16, 4, 4);
+        registerRegionFromSheet("PlayerKatanaR","PlayerWeapons1.png", 16,16, 4, 5);
+        registerRegionFromSheet("PlayerKatanaB","PlayerWeapons1.png", 16,16, 4, 6);
+        registerRegionFromSheet("PlayerKatanaL","PlayerWeapons1.png", 16,16, 4, 7);
+
+        //Player pistol
+        //NOTE:F means FRONT, R means RIGHT, B means Back, L means LEFT
+        registerRegionFromSheet("PlayerPistolF","PlayerWeapons1.png", 16,16, 0, 0);
+        registerRegionFromSheet("PlayerPistolR","PlayerWeapons1.png", 16,16, 0, 1);
+        registerRegionFromSheet("PlayerPistolB","PlayerWeapons1.png", 16,16, 0, 2);
+        registerRegionFromSheet("PlayerPistolL","PlayerWeapons1.png", 16,16, 0, 3);
+        registerRegionFromSheet("PlayerPistolShotF","PlayerWeapons1.png", 16,16, 1, 0);
+        registerRegionFromSheet("PlayerPistolShotR","PlayerWeapons1.png", 16,16, 1, 1);
+        registerRegionFromSheet("PlayerPistolShotB","PlayerWeapons1.png", 16,16, 1, 2);
+        registerRegionFromSheet("PlayerPistolShotL","PlayerWeapons1.png", 16,16, 1, 3);
+
+        //Player AK47
+        //NOTE:F means FRONT, R means RIGHT, B means Back, L means LEFT
+        registerRegionFromSheet("PlayerAK47F","PlayerWeapons1.png", 16,16, 2, 0);
+        registerRegionFromSheet("PlayerAK47R","PlayerWeapons1.png", 16,16, 2, 1);
+        registerRegionFromSheet("PlayerAK47B","PlayerWeapons1.png", 16,16, 2, 2);
+        registerRegionFromSheet("PlayerAK47L","PlayerWeapons1.png", 16,16, 2, 3);
+        registerRegionFromSheet("PlayerAK47ShotF","PlayerWeapons1.png", 16,16, 3, 0);
+        registerRegionFromSheet("PlayerAK47ShotR","PlayerWeapons1.png", 16,16, 3, 1);
+        registerRegionFromSheet("PlayerAK47ShotB","PlayerWeapons1.png", 16,16, 3, 2);
+        registerRegionFromSheet("PlayerAK47ShotL","PlayerWeapons1.png", 16,16, 3, 3);
+
+        //Player Shotgun
+        //NOTE:F means FRONT, R means RIGHT, B means Back, L means LEFT
+        registerRegionFromSheet("PlayerShotgunF","PlayerWeapons1.png", 16,16, 4, 0);
+        registerRegionFromSheet("PlayerShotgunR","PlayerWeapons1.png", 16,16, 4, 1);
+        registerRegionFromSheet("PlayerShotgunB","PlayerWeapons1.png", 16,16, 4, 2);
+        registerRegionFromSheet("PlayerShotgunL","PlayerWeapons1.png", 16,16, 4, 3);
+        registerRegionFromSheet("PlayerShotgunShotF","PlayerWeapons1.png", 16,16, 5, 0);
+        registerRegionFromSheet("PlayerShotgunShotR","PlayerWeapons1.png", 16,16, 5, 1);
+        registerRegionFromSheet("PlayerShotgunShotB","PlayerWeapons1.png", 16,16, 5, 2);
+        registerRegionFromSheet("PlayerShotgunShotL","PlayerWeapons1.png", 16,16, 5, 3);
+
+        //Player sniper
+        //NOTE:F means FRONT, R means RIGHT, B means Back, L means LEFT
+        registerRegionFromSheet("PlayerSniperF","PlayerWeapons1.png", 16,16, 6, 0);
+        registerRegionFromSheet("PlayerSniperR","PlayerWeapons1.png", 16,16, 6, 1);
+        registerRegionFromSheet("PlayerSniperB","PlayerWeapons1.png", 16,16, 6, 2);
+        registerRegionFromSheet("PlayerSniperL","PlayerWeapons1.png", 16,16, 6, 3);
+        registerRegionFromSheet("PlayerSniperShotF","PlayerWeapons1.png", 16,16, 7, 0);
+        registerRegionFromSheet("PlayerSniperShotR","PlayerWeapons1.png", 16,16, 7, 1);
+        registerRegionFromSheet("PlayerSniperShotB","PlayerWeapons1.png", 16,16, 7, 2);
+        registerRegionFromSheet("PlayerSniperShotL","PlayerWeapons1.png", 16,16, 7, 3);
+
+        //items and icons
+        registerRegionFromSheet("Medkit","itemsAndIcons.png", 16,16, 0, 0);
+        registerRegionFromSheet("BodyArmor","itemsAndIcons.png", 16,16, 0, 1);
+        registerRegionFromSheet("Grenade","itemsAndIcons.png", 16,16, 0, 2);
+        registerRegionFromSheet("HP icon","itemsAndIcons.png", 16,16, 0, 4);
+        registerRegionFromSheet("Armor icon","itemsAndIcons.png", 16,16, 0, 5);
+
+        //Slashers
+        //NOTE:F means FRONT, R means RIGHT, B means Back, L means LEFT
+        registerRegionFromSheet("SlasherF","enemies.png", 16,16, 0, 0);
+        registerRegionFromSheet("SlasherR","enemies.png", 16,16, 0, 1);
+        registerRegionFromSheet("SlasherB","enemies.png", 16,16, 0, 2);
+        registerRegionFromSheet("SlasherL","enemies.png", 16,16, 0, 3);
+        registerRegionFromSheet("SlasherHitF","enemies.png", 16,16, 1, 0);
+        registerRegionFromSheet("SlasherHitR","enemies.png", 16,16, 1, 1);
+        registerRegionFromSheet("SlasherHitB","enemies.png", 16,16, 1, 2);
+        registerRegionFromSheet("SlasherHitL","enemies.png", 16,16, 1, 3);
+
+        //Mutated
+        //NOTE:F means FRONT, R means RIGHT, B means Back, L means LEFT
+        registerRegionFromSheet("MutatedF","enemies.png", 16,16, 0, 4);
+        registerRegionFromSheet("MutatedR","enemies.png", 16,16, 0, 5);
+        registerRegionFromSheet("MutatedB","enemies.png", 16,16, 0, 6);
+        registerRegionFromSheet("MutatedL","enemies.png", 16,16, 0, 7);
+        registerRegionFromSheet("MutatedHitF","enemies.png", 16,16, 1, 4);
+        registerRegionFromSheet("MutatedHitR","enemies.png", 16,16, 1, 5);
+        registerRegionFromSheet("MutatedHitB","enemies.png", 16,16, 1, 6);
+        registerRegionFromSheet("MutatedHitL","enemies.png", 16,16, 1, 7);
+
+        //Bastion
+        //NOTE:F means FRONT, R means RIGHT, B means Back, L means LEFT
+        registerRegionFromSheet("BastionF","enemies.png", 16,16, 3, 0);
+        registerRegionFromSheet("BastionR","enemies.png", 16,16, 3, 1);
+        registerRegionFromSheet("BastionB","enemies.png", 16,16, 3, 2);
+        registerRegionFromSheet("BastionL","enemies.png", 16,16, 3, 3);
+        registerRegionFromSheet("BastionHitF","enemies.png", 16,16, 4, 0);
+        registerRegionFromSheet("BastionHitR","enemies.png", 16,16, 4, 1);
+        registerRegionFromSheet("BastionHitB","enemies.png", 16,16, 4, 2);
+        registerRegionFromSheet("BastionHitL","enemies.png", 16,16, 4, 3);
+
+        //Guards
+        //NOTE:F means FRONT, R means RIGHT, B means Back, L means LEFT
+        registerRegionFromSheet("GuardsF","BossAndMiniBoss.png", 16,16, 2, 0);
+        registerRegionFromSheet("GuardsR","BossAndMiniBoss.png", 16,16, 2, 1);
+        registerRegionFromSheet("GuardsB","BossAndMiniBoss.png", 16,16, 2, 2);
+        registerRegionFromSheet("GuardsL","BossAndMiniBoss.png", 16,16, 2, 3);
+        registerRegionFromSheet("GuardsHitF","BossAndMiniBoss.png", 16,16, 3, 0);
+        registerRegionFromSheet("GuardsHitR","BossAndMiniBoss.png", 16,16, 3, 1);
+        registerRegionFromSheet("GuardsHitB","BossAndMiniBoss.png", 16,16, 3, 2);
+        registerRegionFromSheet("GuardsHitL","BossAndMiniBoss.png", 16,16, 3, 3);
+        registerRegionFromSheet("GuardsSummonF","BossAndMiniBoss.png", 16,16, 2, 4);
+        registerRegionFromSheet("GuardsSummonR","BossAndMiniBoss.png", 16,16, 2, 5);
+        registerRegionFromSheet("GuardsSummonB","BossAndMiniBoss.png", 16,16, 2, 6);
+        registerRegionFromSheet("GuardsSummonL","BossAndMiniBoss.png", 16,16, 2, 7);
+        registerRegionFromSheet("GuardsHitSummonF","BossAndMiniBoss.png", 16,16, 3, 4);
+        registerRegionFromSheet("GuardsHitSummonR","BossAndMiniBoss.png", 16,16, 3, 5);
+        registerRegionFromSheet("GuardsHitSummonB","BossAndMiniBoss.png", 16,16, 3, 6);
+        registerRegionFromSheet("GuardsHitSummonL","BossAndMiniBoss.png", 16,16, 3, 7);
+
+        //Guards
+        //NOTE:F means FRONT, R means RIGHT, B means Back, L means LEFT
+        registerRegionFromSheet("KingF","BossAndMiniBoss.png", 16,16, 0, 0);
+        registerRegionFromSheet("KingR","BossAndMiniBoss.png", 16,16, 0, 1);
+        registerRegionFromSheet("KingB","BossAndMiniBoss.png", 16,16, 0, 2);
+        registerRegionFromSheet("KingL","BossAndMiniBoss.png", 16,16, 0, 3);
+        registerRegionFromSheet("KingHitF","BossAndMiniBoss.png", 16,16, 1, 0);
+        registerRegionFromSheet("KingHitR","BossAndMiniBoss.png", 16,16, 1, 1);
+        registerRegionFromSheet("KingHitB","BossAndMiniBoss.png", 16,16, 1, 2);
+        registerRegionFromSheet("KingHitL","BossAndMiniBoss.png", 16,16, 1, 3);
+        registerRegionFromSheet("KingSummonF","BossAndMiniBoss.png", 16,16, 0, 4);
+        registerRegionFromSheet("KingSummonR","BossAndMiniBoss.png", 16,16, 0, 5);
+        registerRegionFromSheet("KingSummonB","BossAndMiniBoss.png", 16,16, 0, 6);
+        registerRegionFromSheet("KingSummonL","BossAndMiniBoss.png", 16,16, 0, 7);
+        registerRegionFromSheet("KingHitSummonF","BossAndMiniBoss.png", 16,16, 1, 4);
+        registerRegionFromSheet("KingHitSummonR","BossAndMiniBoss.png", 16,16, 1, 5);
+        registerRegionFromSheet("KingHitSummonB","BossAndMiniBoss.png", 16,16, 1, 6);
+        registerRegionFromSheet("KingHitSummonL","BossAndMiniBoss.png", 16,16, 1, 7);
+
+        //projectiles
+        registerRegionFromSheet("PlayerBullet","projectiles.png", 16,8, 0, 0);
+        registerRegionFromSheet("EnemyBullet","projectiles.png", 16,8, 0, 1);
+
+        //Weapons
+        //i think this for inventory/crafting menu would do too
+        registerRegionFromSheet("Pistol","WeaponsDropped.png", 16,16, 0, 0);
+        registerRegionFromSheet("AK47","WeaponsDropped.png", 16,16, 0, 1);
+        registerRegionFromSheet("Shotgun","WeaponsDropped.png", 16,16, 0, 2);
+        registerRegionFromSheet("Sniper","WeaponsDropped.png", 16,16, 0, 3);
+        registerRegionFromSheet("Knife","WeaponsDropped.png", 16,16, 0, 4);
+        registerRegionFromSheet("Bat","WeaponsDropped.png", 16,16, 0, 5);
+        registerRegionFromSheet("Katana","WeaponsDropped.png", 16,16, 0, 6);
+
+        //Materials
+        registerRegionFromSheet("Cloth","materials.png", 16,16, 0, 0);
+        registerRegionFromSheet("Wood","materials.png", 16,16, 0, 1);
+        registerRegionFromSheet("Gunpowder","materials.png", 16,16, 0, 2);
+        registerRegionFromSheet("Metal","materials.png", 16,16, 0, 3);
+
+        //explosion (sprite by Tokka on itch.io)
+        registerAnimationFromSheet("Explosion", "bk_explo_one.png", 64, 51, 0, 0,32, 0.04f, Animation.PlayMode.NORMAL);
     }
 
     public void registerSoundFromAssets(String key, String filename){

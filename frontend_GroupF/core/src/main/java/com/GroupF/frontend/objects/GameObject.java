@@ -55,6 +55,9 @@ public abstract class GameObject implements Collidable {
         return new Rectangle(x, y, width, height);
     }
 
+    public Rectangle getCoreHitbox() {
+        return new Rectangle(x,y,width,height);
+    }
     @Override
     public void onCollision(Collidable other) {
     }
