@@ -228,14 +228,14 @@ public class AssetManager {
 
         //Bastion
         //NOTE:F means FRONT, R means RIGHT, B means Back, L means LEFT
-        registerRegionFromSheet("BastionF","enemies.png", 16,16, 3, 0);
-        registerRegionFromSheet("BastionR","enemies.png", 16,16, 3, 1);
-        registerRegionFromSheet("BastionB","enemies.png", 16,16, 3, 2);
-        registerRegionFromSheet("BastionL","enemies.png", 16,16, 3, 3);
-        registerRegionFromSheet("BastionHitF","enemies.png", 16,16, 4, 0);
-        registerRegionFromSheet("BastionHitR","enemies.png", 16,16, 4, 1);
-        registerRegionFromSheet("BastionHitB","enemies.png", 16,16, 4, 2);
-        registerRegionFromSheet("BastionHitL","enemies.png", 16,16, 4, 3);
+        registerRegionFromSheet("BastionF","enemies.png", 16,16, 2, 0);
+        registerRegionFromSheet("BastionR","enemies.png", 16,16, 2, 1);
+        registerRegionFromSheet("BastionB","enemies.png", 16,16, 2, 2);
+        registerRegionFromSheet("BastionL","enemies.png", 16,16, 2, 3);
+        registerRegionFromSheet("BastionHitF","enemies.png", 16,16, 3, 0);
+        registerRegionFromSheet("BastionHitR","enemies.png", 16,16, 3, 1);
+        registerRegionFromSheet("BastionHitB","enemies.png", 16,16, 3, 2);
+        registerRegionFromSheet("BastionHitL","enemies.png", 16,16, 3, 3);
 
         //Guards
         //NOTE:F means FRONT, R means RIGHT, B means Back, L means LEFT

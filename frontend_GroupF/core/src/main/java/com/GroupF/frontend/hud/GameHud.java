@@ -1,7 +1,9 @@
 package com.GroupF.frontend.hud;
 
 import com.GroupF.frontend.Assets;
+import com.GroupF.frontend.systems.AssetManager;
 import com.GroupF.frontend.waves.Boss;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.GroupF.frontend.waves.Wave;
 import com.GroupF.frontend.waves.WaveEnemy;
 import com.GroupF.frontend.waves.WaveListener;
@@ -108,7 +110,9 @@ public class GameHud implements PointsListener, MaterialsListener, WaveListener 
         float y = height - 102f;
         assets.panel.draw(assets.batch, width - 102f, height - 206f, 90f, 144f);
         for (MaterialType type : MaterialType.values()) {
-            icon(type.icon, width - 94f, y);
+            TextureRegion art = AssetManager.getInstance().getRegion(type.sprite);
+            if (art != null) assets.batch.draw(art, width - 94f, y, ICON, ICON);
+            else icon(type.icon, width - 94f, y);
             int count = materials.getOrDefault(type, 0);
             assets.text(String.valueOf(count), width - 24f, y + 23f, 2f, count > 0 ? BONE : Color.GRAY, Align.right);
             y -= 33f;

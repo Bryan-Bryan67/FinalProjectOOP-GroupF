@@ -44,6 +44,10 @@ public abstract class Weapon {
         if (cooldownTimer > 0f) {
             cooldownTimer -= delta;
         }
+        // the swing has its own timer, without this it never stops "swinging"
+        if (strategy instanceof com.GroupF.frontend.objects.weapons.strategies.MeleeSwingStrategy melee) {
+            melee.update(delta);
+        }
     }
 
     public boolean canAttack() {

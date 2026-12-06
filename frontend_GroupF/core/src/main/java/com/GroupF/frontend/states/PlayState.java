@@ -12,7 +12,11 @@ import com.GroupF.frontend.map.BarricadeListener;
 import com.GroupF.frontend.map.Chips;
 import com.GroupF.frontend.map.GameMap;
 import com.GroupF.frontend.objects.Player;
+import com.GroupF.frontend.objects.bullets.Bullet;
+import com.GroupF.frontend.objects.drops.DropItem;
 import com.GroupF.frontend.objects.drops.DropPool;
+import com.GroupF.frontend.objects.drops.DropType;
+import com.GroupF.frontend.objects.weapons.Bomb;
 import com.GroupF.frontend.systems.AssetManager;
 import com.GroupF.frontend.systems.BulletManager;
 import com.GroupF.frontend.systems.CollisionReferee;
@@ -88,6 +92,7 @@ public class PlayState extends GameState implements World, WaveListener, Barrica
     private float leaveTimer = -1f;
     private boolean leavingState;
     private float aimPulse;
+    private final java.util.Map<Bomb, Float> explodedAt = new java.util.IdentityHashMap<>();
 
     public PlayState(GameStateManager states, Assets assets) {
         super(states, assets);
@@ -302,16 +307,12 @@ public class PlayState extends GameState implements World, WaveListener, Barrica
         map.drawShadows(assets.batch, visible);
         for (Drawable drawable : drawables) drawable.draw(assets.batch);
         chips.draw(assets.batch);
+        drawDrops();
+        drawBullets();
+        drawBombs();
         if (repairing != null) drawRing(repairing, repairTimer / PLANK_SECONDS);
         if (aimPulse > 0f) drawAimPulse();
         assets.batch.end();
-        // bullets, drops and bombs are drawn as shapes by their own classes
-        assets.shapes.setProjectionMatrix(camera.combined);
-        assets.shapes.begin(ShapeRenderer.ShapeType.Filled);
-        drops.render(assets.shapes);
-        bullets.render(assets.shapes);
-        player.render(assets.shapes);
-        assets.shapes.end();
         lighting.apply(camera);
 
         applyUi();
@@ -360,6 +361,67 @@ public class PlayState extends GameState implements World, WaveListener, Barrica
     public void onHammer(Barricade barricade) {
         barricade.getCenter(point);
         chips.burst(point.x, point.y, 3);
+    }
+
+    // drops use the item sprites, they bob a bit so u notice them
+    private void drawDrops() {
+        AssetManager art = AssetManager.getInstance();
+        TextureRegion shadow = assets.world.findRegion("shadow");
+        for (DropItem drop : drops.getActiveDrops()) {
+            if (!drop.isActive()) continue;
+            TextureRegion icon = art.getRegion(dropSprite(drop.getDropType()));
+            float cx = drop.getX() + drop.getWidth() / 2f;
+            float cy = drop.getY() + drop.getHeight() / 2f;
+            float bob = MathUtils.sin(lighting.getTime() * 4f + cx) * 3f;
+            assets.batch.draw(shadow, cx - 10f, cy - 12f, 20f, 8f);
+            if (icon != null) assets.batch.draw(icon, cx - 12f, cy - 10f + bob, 24f, 24f);
+        }
+    }
+
+    private static String dropSprite(DropType type) {
+        switch (type) {
+            case METAL_PARTS: return "Metal";
+            case CLOTH: return "Cloth";
+            case GUNPOWDER: return "Gunpowder";
+            case WOOD: return "Wood";
+            case HEALTH_ITEM: return "Medkit";
+            case ARMOR: return "BodyArmor";
+            default: return "PlayerBullet";
+        }
+    }
+
+    // bullets point the way they fly
+    private void drawBullets() {
+        AssetManager art = AssetManager.getInstance();
+        TextureRegion mine = art.getRegion("PlayerBullet");
+        TextureRegion theirs = art.getRegion("EnemyBullet");
+        for (Bullet bullet : bullets.getActiveBullets()) {
+            if (!bullet.isActive()) continue;
+            TextureRegion sprite = bullet.isPlayerBullet() ? mine : theirs;
+            if (sprite == null) continue;
+            float angle = MathUtils.atan2(bullet.getVy(), bullet.getVx()) * MathUtils.radiansToDegrees;
+            float cx = bullet.getX() + bullet.getWidth() / 2f;
+            float cy = bullet.getY() + bullet.getHeight() / 2f;
+            assets.batch.draw(sprite, cx - 8f, cy - 4f, 8f, 4f, 16f, 8f, 1f, 1f, angle);
+        }
+    }
+
+    // grenade while its flying, then the explosion animation
+    private void drawBombs() {
+        AssetManager art = AssetManager.getInstance();
+        TextureRegion grenade = art.getRegion("Grenade");
+        com.badlogic.gdx.graphics.g2d.Animation<TextureRegion> boom = art.getAnimation("Explosion");
+        for (Bomb bomb : player.getActiveBombs()) {
+            if (!bomb.isExploded()) {
+                if (grenade != null) assets.batch.draw(grenade, bomb.getX() + bomb.getWidth() / 2f - 10f, bomb.getY() + bomb.getHeight() / 2f - 10f, 20f, 20f);
+                continue;
+            }
+            float since = explodedAt.computeIfAbsent(bomb, b -> lighting.getTime());
+            if (boom == null || boom.isAnimationFinished(lighting.getTime() - since)) continue;
+            float size = bomb.getBlastRadius() * 2f;
+            assets.batch.draw(boom.getKeyFrame(lighting.getTime() - since), bomb.getX() - size / 2f, bomb.getY() - size * 0.4f, size, size * 0.8f);
+        }
+        explodedAt.keySet().retainAll(player.getActiveBombs());
     }
 
     // small ring of dots around the spot, fills up until the next plank goes on
